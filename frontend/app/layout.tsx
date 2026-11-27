@@ -48,12 +48,17 @@ export const metadata: Metadata = {
       "Discover clothing, footwear, accessories, and everyday essentials at MOHAORI.",
     images: [
       {
-        url: "/page.png",
+        url: "/mohaori-og-v2.png",
         width: 1200,
         height: 630,
         alt: "MOHAORI collection",
       },
     ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    images: ["/mohaori-og-v2.png"],
   },
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
