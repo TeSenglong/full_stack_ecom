@@ -7,17 +7,20 @@ import { useEffect, useState } from "react";
 import { getCustomerOrders } from "@/lib/api/orders";
 import type { OrderPage } from "@/types/order";
 
+// Number formatter: displays amounts in US dollars
 const currency = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
 });
 
+// Date formatter: formats dates for display
 const date = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
   month: "short",
   day: "numeric",
 });
 
+// Object: stores the status styles settings
 const statusStyles: Record<string, string> = {
   PENDING: "bg-amber-100 text-amber-800",
   CONFIRMED: "bg-blue-100 text-blue-800",
@@ -26,10 +29,12 @@ const statusStyles: Record<string, string> = {
   CANCELLED: "bg-red-100 text-red-800",
 };
 
+// Function: formats an order status for display
 function statusLabel(status: string) {
   return status.charAt(0) + status.slice(1).toLowerCase();
 }
 
+// Function component: renders the customer order history
 export default function CustomerOrderHistory({
   pageSize = 10,
   compact = false,
@@ -71,6 +76,7 @@ export default function CustomerOrderHistory({
     };
   }, [pageSize]);
 
+  // Async function: loads the requested order history page
   async function loadPage(page: number) {
     setLoading(true);
     setError("");

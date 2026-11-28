@@ -5,6 +5,7 @@ import com.example.backend.model.Product;
 
 import java.math.BigDecimal;
 
+// Record: groups the cart item response data
 public record CartItemResponse(
         Long id,
         Long productId,
@@ -17,6 +18,7 @@ public record CartItemResponse(
         int stockQuantity,
         BigDecimal subtotal
 ) {
+    // Method: converts source data into this response
     public static CartItemResponse from(CartItem item) {
         Product product = item.getProduct();
         BigDecimal unitPrice = product.getDiscountPrice() != null

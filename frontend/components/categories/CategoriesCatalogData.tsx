@@ -7,8 +7,10 @@ import ProgressiveImage from "@/components/products/ProgressiveImage";
 import { getCategories } from "@/lib/api/categories";
 import type { Category } from "@/types/product";
 
+// String constant: stores the fallback image
 const FALLBACK_IMAGE = "/home.jpg";
 
+// Function component: loads data for categories catalog data
 export default async function CategoriesCatalogData() {
   let categories: Category[] = [];
   let loadError = false;

@@ -18,6 +18,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
 import { roleLabel } from "@/lib/auth/roles";
 
+// Array: stores the account links
 const ACCOUNT_LINKS = [
   {
     label: "Overview",
@@ -39,6 +40,7 @@ const ACCOUNT_LINKS = [
   },
 ];
 
+// Function: gets initials from a name
 function initials(name: string) {
   return (
     name
@@ -50,6 +52,7 @@ function initials(name: string) {
   );
 }
 
+// Function component: renders the customer account shell
 export default function CustomerAccountShell({
   user,
   children,
@@ -62,6 +65,7 @@ export default function CustomerAccountShell({
   const [loggingOut, setLoggingOut] = useState(false);
   const currentUser = clientUser ?? user;
 
+  // Async function: signs the customer out
   async function handleLogout() {
     setLoggingOut(true);
 

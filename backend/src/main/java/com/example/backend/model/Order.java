@@ -32,6 +32,7 @@ import java.util.List;
                 columnNames = "order_number"
         )
 )
+// Entity class: represents order data in the database
 public class Order {
 
     @Id
@@ -78,9 +79,11 @@ public class Order {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
+    // Constructor: creates order and initializes its data
     public Order() {
     }
 
+    // Constructor: creates order and initializes its data
     public Order(String orderNumber, AppUser user, BigDecimal totalAmount,
                  String recipientName, String recipientPhone,
                  String shippingAddress, String paymentMethod) {
@@ -95,6 +98,7 @@ public class Order {
     }
 
     @PrePersist
+    // Method: handles on create
     void onCreate() {
         Instant now = Instant.now();
         createdAt = now;
@@ -102,91 +106,113 @@ public class Order {
     }
 
     @PreUpdate
+    // Method: handles on update
     void onUpdate() {
         updatedAt = Instant.now();
     }
 
+    // Method: handles add item
     public void addItem(OrderItem item) {
         items.add(item);
         item.setOrder(this);
     }
 
+    // Getter method: returns the id
     public Long getId() {
         return id;
     }
 
+    // Getter method: returns the order number
     public String getOrderNumber() {
         return orderNumber;
     }
 
+    // Getter method: returns the user
     public AppUser getUser() {
         return user;
     }
 
+    // Setter method: updates the user
     public void setUser(AppUser user) {
         this.user = user;
     }
 
+    // Getter method: returns the status
     public OrderStatus getStatus() {
         return status;
     }
 
+    // Setter method: updates the status
     public void setStatus(OrderStatus status) {
         this.status = status;
     }
 
+    // Getter method: returns the total amount
     public BigDecimal getTotalAmount() {
         return totalAmount;
     }
 
+    // Setter method: updates the total amount
     public void setTotalAmount(BigDecimal totalAmount) {
         this.totalAmount = totalAmount;
     }
 
+    // Getter method: returns the recipient name
     public String getRecipientName() {
         return recipientName;
     }
 
+    // Setter method: updates the recipient name
     public void setRecipientName(String recipientName) {
         this.recipientName = recipientName;
     }
 
+    // Getter method: returns the recipient phone
     public String getRecipientPhone() {
         return recipientPhone;
     }
 
+    // Setter method: updates the recipient phone
     public void setRecipientPhone(String recipientPhone) {
         this.recipientPhone = recipientPhone;
     }
 
+    // Getter method: returns the shipping address
     public String getShippingAddress() {
         return shippingAddress;
     }
 
+    // Setter method: updates the shipping address
     public void setShippingAddress(String shippingAddress) {
         this.shippingAddress = shippingAddress;
     }
 
+    // Getter method: returns the payment method
     public String getPaymentMethod() {
         return paymentMethod;
     }
 
+    // Setter method: updates the payment method
     public void setPaymentMethod(String paymentMethod) {
         this.paymentMethod = paymentMethod;
     }
 
+    // Getter method: returns the items
     public List<OrderItem> getItems() {
         return items;
     }
 
+    // Setter method: updates the items
     public void setItems(List<OrderItem> items) {
         this.items = items;
     }
 
+    // Getter method: returns the created at
     public Instant getCreatedAt() {
         return createdAt;
     }
 
+    // Getter method: returns the updated at
     public Instant getUpdatedAt() {
         return updatedAt;
     }

@@ -5,8 +5,10 @@ import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn } from "cn"
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react"
 
+// Component reference: reuses the select component
 const Select = SelectPrimitive.Root
 
+// Function component: renders the select group
 function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   return (
     <SelectPrimitive.Group
@@ -17,6 +19,7 @@ function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   )
 }
 
+// Function component: renders the select value
 function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   return (
     <SelectPrimitive.Value
@@ -27,6 +30,7 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   )
 }
 
+// Function component: renders the select trigger
 function SelectTrigger({
   className,
   size = "default",
@@ -55,6 +59,7 @@ function SelectTrigger({
   )
 }
 
+// Function component: renders the select content
 function SelectContent({
   className,
   children,
@@ -94,6 +99,7 @@ function SelectContent({
   )
 }
 
+// Function component: renders the select label
 function SelectLabel({
   className,
   ...props
@@ -107,6 +113,7 @@ function SelectLabel({
   )
 }
 
+// Function component: renders the select item
 function SelectItem({
   className,
   children,
@@ -135,6 +142,7 @@ function SelectItem({
   )
 }
 
+// Function component: renders the select separator
 function SelectSeparator({
   className,
   ...props
@@ -148,6 +156,7 @@ function SelectSeparator({
   )
 }
 
+// Function component: renders the select scroll up button
 function SelectScrollUpButton({
   className,
   ...props
@@ -167,6 +176,7 @@ function SelectScrollUpButton({
   )
 }
 
+// Function component: renders the select scroll down button
 function SelectScrollDownButton({
   className,
   ...props

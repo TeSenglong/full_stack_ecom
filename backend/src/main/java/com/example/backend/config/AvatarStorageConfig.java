@@ -13,16 +13,19 @@ import software.amazon.awssdk.services.s3.S3Client;
 
 @Configuration
 @EnableConfigurationProperties(AvatarStorageProperties.class)
+// Configuration class: sets up avatar storage
 public class AvatarStorageConfig {
 
     @Bean(destroyMethod = "close")
     @ConditionalOnProperty(prefix = "app.storage.avatar", name = "enabled", havingValue = "true")
+    // Method: handles avatar s3 client
     S3Client avatarS3Client(AvatarStorageProperties properties) {
         return S3ClientFactory.create(properties, "avatar", "SUPABASE_AVATAR_BUCKET");
     }
 
     @Bean
     @ConditionalOnProperty(prefix = "app.storage.avatar", name = "enabled", havingValue = "true")
+    // Method: handles supabase avatar storage
     AvatarStorage supabaseAvatarStorage(
             @Qualifier("avatarS3Client") S3Client avatarS3Client,
             AvatarStorageProperties properties
@@ -32,6 +35,7 @@ public class AvatarStorageConfig {
 
     @Bean
     @ConditionalOnMissingBean(AvatarStorage.class)
+    // Method: handles unavailable avatar storage
     AvatarStorage unavailableAvatarStorage() {
         return new UnavailableAvatarStorage();
     }

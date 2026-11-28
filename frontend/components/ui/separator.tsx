@@ -3,6 +3,7 @@
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator"
 import { cn } from "cn"
 
+// Function component: renders the separator
 function Separator({
   className,
   orientation = "horizontal",

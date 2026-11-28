@@ -1,17 +1,21 @@
 "use client";
 
+import AosReveal from "@/components/AosReveal";
+
 import Link from "next/link";
 import { ChevronDown, Mail, MessageCircle } from "lucide-react";
 import { useId, useState } from "react";
 import type { SVGProps } from "react";
 import { useLanguage } from "@/app/provider/languageProvider";
 
+// Array: stores the footer links
 const FOOTER_LINKS = [
   ["/products?sort=newest", "/products", "/categories", "/products", "/products", "/products"],
   ["/about", "/about#story", "/about#values", "/products"],
   ["#", "#", "#", "#"],
   ["#", "#", "#", "https://github.com/TeSenglong"],
 ];
+// Function component: renders the facebook icon
 function FacebookIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -20,6 +24,7 @@ function FacebookIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+// Function component: renders the github icon
 function GithubIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -28,8 +33,10 @@ function GithubIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+// Array: stores the contact icons
 const CONTACT_ICONS = [FacebookIcon, Mail, MessageCircle, GithubIcon];
 
+// Function component: renders the footer link column
 function FooterLinkColumn({
   title,
   labels,
@@ -77,7 +84,12 @@ function FooterLinkColumn({
             const Icon = CONTACT_ICONS[linkIndex];
 
             return (
-              <li key={linkIndex}>
+              <AosReveal
+                as="li"
+                key={linkIndex}
+                animation={isContact ? "fade-up" : undefined}
+                delay={isContact ? linkIndex * 100 : undefined}
+              >
                 <Link
                   href={hrefs[linkIndex]}
                   prefetch={hrefs[linkIndex].startsWith("/about") ? false : undefined}
@@ -93,7 +105,7 @@ function FooterLinkColumn({
                     ? <Icon aria-hidden="true" className="size-5" />
                     : label}
                 </Link>
-              </li>
+              </AosReveal>
             );
           })}
         </ul>
@@ -102,6 +114,7 @@ function FooterLinkColumn({
   );
 }
 
+// Function component: renders the main footer
 export default function MainFooter() {
   const { language, messages } = useLanguage();
   const text = messages.footer;

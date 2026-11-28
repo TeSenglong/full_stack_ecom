@@ -10,6 +10,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useScrollVisibility } from "@/hooks/useScrollVisibility";
 import { roleHomePath } from "@/lib/auth/roles";
 
+// Function: gets initials from a user name
 function userInitials(name: string) {
   return (
     name
@@ -21,6 +22,7 @@ function userInitials(name: string) {
   );
 }
 
+// Function component: renders the main header
 export default function MainHeader() {
   const router = useRouter();
   const { user } = useAuth();

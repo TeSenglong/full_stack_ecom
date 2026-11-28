@@ -13,16 +13,19 @@ import software.amazon.awssdk.services.s3.S3Client;
 
 @Configuration
 @EnableConfigurationProperties(CategoryImageStorageProperties.class)
+// Configuration class: sets up category image storage
 public class CategoryImageStorageConfig {
 
     @Bean(name = "categoryImageS3Client", destroyMethod = "close")
     @ConditionalOnProperty(prefix = "app.storage.category-image", name = "enabled", havingValue = "true")
+    // Method: handles category image s3 client
     S3Client categoryImageS3Client(CategoryImageStorageProperties properties) {
         return S3ClientFactory.create(properties, "category image", "SUPABASE_CATEGORY_IMAGE_BUCKET");
     }
 
     @Bean
     @ConditionalOnProperty(prefix = "app.storage.category-image", name = "enabled", havingValue = "true")
+    // Method: handles supabase category image storage
     CategoryImageStorage supabaseCategoryImageStorage(
             @Qualifier("categoryImageS3Client") S3Client categoryImageS3Client,
             CategoryImageStorageProperties properties
@@ -32,6 +35,7 @@ public class CategoryImageStorageConfig {
 
     @Bean
     @ConditionalOnMissingBean(CategoryImageStorage.class)
+    // Method: handles unavailable category image storage
     CategoryImageStorage unavailableCategoryImageStorage() {
         return new UnavailableCategoryImageStorage();
     }

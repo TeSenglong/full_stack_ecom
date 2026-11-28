@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
+// Function component: renders the hero reveal
 export default function HeroReveal({
   children,
   className = "",

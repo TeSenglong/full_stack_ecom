@@ -8,9 +8,12 @@ import type { TooltipValueType } from "recharts"
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: "", dark: ".dark" } as const
 
+// Object: stores the initial dimension settings
 const INITIAL_DIMENSION = { width: 320, height: 200 } as const
+// Type alias: describes the allowed tooltip name type values
 type TooltipNameType = number | string
 
+// Type alias: describes the allowed chart config values
 export type ChartConfig = Record<
   string,
   {
@@ -22,12 +25,15 @@ export type ChartConfig = Record<
   )
 >
 
+// Type alias: describes the allowed chart context props values
 type ChartContextProps = {
   config: ChartConfig
 }
 
+// React context: shares chart data with child components
 const ChartContext = React.createContext<ChartContextProps | null>(null)
 
+// Custom hook: reads the chart context
 function useChart() {
   const context = React.useContext(ChartContext)
 
@@ -38,6 +44,7 @@ function useChart() {
   return context
 }
 
+// Function component: renders the chart container
 function ChartContainer({
   id,
   className,
@@ -80,6 +87,7 @@ function ChartContainer({
   )
 }
 
+// Arrow function component: renders the chart style
 const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
   const colorConfig = Object.entries(config).filter(
     ([, config]) => config.theme ?? config.color
@@ -113,8 +121,10 @@ ${colorConfig
   )
 }
 
+// Component reference: reuses the chart tooltip component
 const ChartTooltip = RechartsPrimitive.Tooltip
 
+// Function component: renders the chart tooltip content
 function ChartTooltipContent({
   active,
   payload,
@@ -269,8 +279,10 @@ function ChartTooltipContent({
   )
 }
 
+// Component reference: reuses the chart legend component
 const ChartLegend = RechartsPrimitive.Legend
 
+// Function component: renders the chart legend content
 function ChartLegendContent({
   className,
   hideIcon = false,
@@ -326,6 +338,7 @@ function ChartLegendContent({
   )
 }
 
+// Function: finds chart settings for a data entry
 function getPayloadConfigFromPayload(
   config: ChartConfig,
   payload: unknown,

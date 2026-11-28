@@ -24,15 +24,18 @@ import org.springframework.web.multipart.MultipartFile;
 import java.net.URI;
 @RestController
 @RequestMapping("/products")
+// Controller class: handles product API requests
 public class ProductController {
 
 	private final ProductService productService;
 
+	// Constructor: creates product controller and initializes its data
 	public ProductController(ProductService productService) {
 		this.productService = productService;
 	}
 
 	@GetMapping
+	// Getter method: returns the all
 	public PageResponse<ProductResponse> getAll(
 			@RequestParam(defaultValue = "0") int page,
 			@RequestParam(defaultValue = "20") int size,
@@ -44,6 +47,7 @@ public class ProductController {
 	}
 
 	@GetMapping("/catalog")
+	// Getter method: returns the catalog
 	public ProductCatalogResponse getCatalog(
 			@RequestParam(defaultValue = "0") int page,
 			@RequestParam(defaultValue = "12") int size,
@@ -55,17 +59,20 @@ public class ProductController {
 	}
 
 	@GetMapping("/{id}")
+	// Getter method: returns the by id
 	public ProductResponse getById(@PathVariable Long id) {
 		return productService.getById(id);
 	}
 
 	@PostMapping
+	// Method: handles create
 	public ResponseEntity<ProductResponse> create(@Valid @RequestBody ProductRequest request) {
 		ProductResponse response = productService.create(request);
 		return ResponseEntity.created(URI.create("/products/" + response.id())).body(response);
 	}
 
 	@PostMapping(value = "/with-image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+	// Method: handles create with image
 	public ResponseEntity<ProductResponse> createWithImage(
 			@Valid @RequestPart("product") ProductRequest request,
 			@RequestPart("file") MultipartFile file
@@ -75,11 +82,13 @@ public class ProductController {
 	}
 
 	@PutMapping("/{id}")
+	// Method: handles update
 	public ProductResponse update(@PathVariable Long id, @Valid @RequestBody ProductRequest request) {
 		return productService.update(id, request);
 	}
 
 	@DeleteMapping("/{id}")
+	// Method: handles delete
 	public ResponseEntity<Void> delete(@PathVariable Long id) {
 		productService.delete(id);
 		return ResponseEntity.status(HttpStatus.NO_CONTENT).build();

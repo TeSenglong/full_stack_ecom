@@ -21,20 +21,24 @@ import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/account")
+// Controller class: handles account API requests
 public class AccountController {
 
     private final AccountService accountService;
 
+    // Constructor: creates account controller and initializes its data
     public AccountController(AccountService accountService) {
         this.accountService = accountService;
     }
 
     @GetMapping
+    // Method: gets the customer profile
     public UserResponse getProfile(@AuthenticationPrincipal Jwt jwt) {
         return accountService.getProfile(getUserId(jwt));
     }
 
     @PostMapping(value = "/avatar", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    // Method: uploads the customer avatar
     public UserResponse uploadAvatar(
             @AuthenticationPrincipal Jwt jwt,
             @RequestPart("file") MultipartFile file
@@ -43,12 +47,14 @@ public class AccountController {
     }
 
     @DeleteMapping("/avatar")
+    // Method: removes the customer avatar
     public UserResponse deleteAvatar(@AuthenticationPrincipal Jwt jwt) {
         return accountService.deleteAvatar(getUserId(jwt));
     }
 
     @PatchMapping("/deactivate")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    // Method: deactivates the customer account
     public void deactivateAccount(
             @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody DeactivateAccountRequest request
@@ -56,6 +62,7 @@ public class AccountController {
         accountService.deactivateAccount(getUserId(jwt), request.password());
     }
 
+    // Method: reads the user ID from the authentication token
     private Long getUserId(Jwt jwt) {
         return Long.valueOf(jwt.getSubject());
     }

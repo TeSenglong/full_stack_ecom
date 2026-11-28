@@ -8,6 +8,7 @@ import { cn } from "cn"
 
 import { toggleVariants } from "@/components/ui/toggle"
 
+// React context: shares toggle group data with child components
 const ToggleGroupContext = React.createContext<
   VariantProps<typeof toggleVariants> & {
     spacing?: number
@@ -20,6 +21,7 @@ const ToggleGroupContext = React.createContext<
   orientation: "horizontal",
 })
 
+// Function component: renders the toggle group
 function ToggleGroup({
   className,
   variant,
@@ -56,6 +58,7 @@ function ToggleGroup({
   )
 }
 
+// Function component: renders the toggle group item
 function ToggleGroupItem({
   className,
   children,

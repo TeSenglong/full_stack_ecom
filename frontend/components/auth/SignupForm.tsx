@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
 import { roleHomePath } from "@/lib/auth/roles";
 
+// Function component: renders the signup form
 export function SignupForm({
   className,
   ...props
@@ -29,6 +30,7 @@ export function SignupForm({
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
+  // Async function: handles form submission
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 

@@ -3,6 +3,7 @@
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cn } from "cn"
 
+// Function component: renders the tooltip provider
 function TooltipProvider({
   delay = 0,
   ...props
@@ -16,14 +17,17 @@ function TooltipProvider({
   )
 }
 
+// Function component: renders the tooltip
 function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
   return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
 }
 
+// Function component: renders the tooltip trigger
 function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
 }
 
+// Function component: renders the tooltip content
 function TooltipContent({
   className,
   side = "top",

@@ -4,6 +4,7 @@ import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
+// Function component: renders the tabs
 function Tabs({
   className,
   orientation = "horizontal",
@@ -22,6 +23,7 @@ function Tabs({
   )
 }
 
+// Style variants: defines the available tabs list styles
 const tabsListVariants = cva(
   "group/tabs-list inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-foreground group-data-horizontal/tabs:h-8 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none",
   {
@@ -37,6 +39,7 @@ const tabsListVariants = cva(
   }
 )
 
+// Function component: renders the tabs list
 function TabsList({
   className,
   variant = "default",
@@ -52,6 +55,7 @@ function TabsList({
   )
 }
 
+// Function component: renders the tabs trigger
 function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
   return (
     <TabsPrimitive.Tab
@@ -68,6 +72,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
   )
 }
 
+// Function component: renders the tabs content
 function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
   return (
     <TabsPrimitive.Panel

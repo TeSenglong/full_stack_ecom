@@ -4,6 +4,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.util.unit.DataSize;
 
 @ConfigurationProperties(prefix = "app.storage.category-image")
+// Record: groups the category image storage properties data
 public record CategoryImageStorageProperties(
         boolean enabled,
         String endpoint,

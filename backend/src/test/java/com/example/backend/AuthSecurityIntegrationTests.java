@@ -42,6 +42,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
+// Test class: checks auth security integration behavior
 class AuthSecurityIntegrationTests {
 
     private static final String EMAIL = "user@example.com";
@@ -74,6 +75,7 @@ class AuthSecurityIntegrationTests {
     private JdbcTemplate jdbcTemplate;
 
     @BeforeEach
+    // Test helper method: clean database
     void cleanDatabase() {
         productRepository.deleteAll();
         categoryRepository.deleteAll();
@@ -81,6 +83,7 @@ class AuthSecurityIntegrationTests {
     }
 
     @Test
+    // Test method: checks that registration creates user with user role and bcrypt password
     void registrationCreatesUserWithUserRoleAndBcryptPassword() throws Exception {
         mockMvc.perform(post("/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -100,6 +103,7 @@ class AuthSecurityIntegrationTests {
     }
 
     @Test
+    // Test method: checks that duplicate email is rejected ignoring letter case
     void duplicateEmailIsRejectedIgnoringLetterCase() throws Exception {
         register(EMAIL);
 
@@ -114,6 +118,7 @@ class AuthSecurityIntegrationTests {
     }
 
     @Test
+    // Test method: checks that correct login returns avalid jwt
     void correctLoginReturnsAValidJwt() throws Exception {
         AppUser user = register(EMAIL);
 
@@ -128,6 +133,7 @@ class AuthSecurityIntegrationTests {
     }
 
     @Test
+    // Test method: checks that incorrect password returns unauthorized
     void incorrectPasswordReturnsUnauthorized() throws Exception {
         register(EMAIL);
 
@@ -139,6 +145,7 @@ class AuthSecurityIntegrationTests {
     }
 
     @Test
+    // Test method: checks that guest cannot create aproduct
     void guestCannotCreateAProduct() throws Exception {
         mockMvc.perform(post("/products")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -153,6 +160,7 @@ class AuthSecurityIntegrationTests {
     }
 
     @Test
+    // Test method: checks that invalid bearer token returns consistent unauthorized response
     void invalidBearerTokenReturnsConsistentUnauthorizedResponse() throws Exception {
         mockMvc.perform(post("/products")
                         .header(HttpHeaders.AUTHORIZATION, "Bearer not-a-valid-jwt")
@@ -167,6 +175,7 @@ class AuthSecurityIntegrationTests {
     }
 
     @Test
+    // Test method: checks that user cannot create aproduct
     void userCannotCreateAProduct() throws Exception {
         register(EMAIL);
         String token = loginAndGetToken(EMAIL, PASSWORD);
@@ -190,6 +199,7 @@ class AuthSecurityIntegrationTests {
     }
 
     @Test
+    // Test method: checks that admin can create aproduct
     void adminCanCreateAProduct() throws Exception {
         register(EMAIL);
         setRole(EMAIL, UserRole.ADMIN);
@@ -209,6 +219,7 @@ class AuthSecurityIntegrationTests {
     }
 
     @Test
+    // Test method: checks that staff can access order operations and their own account
     void staffCanAccessOrderOperationsAndTheirOwnAccount() throws Exception {
         register(EMAIL);
         setRole(EMAIL, UserRole.STAFF);
@@ -231,6 +242,7 @@ class AuthSecurityIntegrationTests {
     }
 
     @Test
+    // Test method: checks that staff cannot manage users or mutate the catalog
     void staffCannotManageUsersOrMutateTheCatalog() throws Exception {
         register(EMAIL);
         setRole(EMAIL, UserRole.STAFF);
@@ -248,6 +260,7 @@ class AuthSecurityIntegrationTests {
     }
 
     @Test
+    // Test method: checks that disabled user cannot log in or use an existing jwt
     void disabledUserCannotLogInOrUseAnExistingJwt() throws Exception {
         register(EMAIL);
         setRole(EMAIL, UserRole.ADMIN);
@@ -270,6 +283,7 @@ class AuthSecurityIntegrationTests {
     }
 
     @Test
+    // Test method: checks that configured origin can preflight order status patch
     void configuredOriginCanPreflightOrderStatusPatch() throws Exception {
         mockMvc.perform(options("/orders/1/status")
                         .header(HttpHeaders.ORIGIN, "http://localhost:3000")
@@ -286,6 +300,7 @@ class AuthSecurityIntegrationTests {
     }
 
     @Test
+    // Test method: checks that unconfigured origin is rejected
     void unconfiguredOriginIsRejected() throws Exception {
         mockMvc.perform(options("/cart")
                         .header(HttpHeaders.ORIGIN, "https://malicious.example")
@@ -294,6 +309,7 @@ class AuthSecurityIntegrationTests {
                 .andExpect(header().doesNotExist(HttpHeaders.ACCESS_CONTROL_ALLOW_ORIGIN));
     }
 
+    // Test helper method: register
     private AppUser register(String email) throws Exception {
         mockMvc.perform(post("/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -303,6 +319,7 @@ class AuthSecurityIntegrationTests {
         return userRepository.findByEmailIgnoreCase(email).orElseThrow();
     }
 
+    // Test helper method: login and get token
     private String loginAndGetToken(String email, String password) throws Exception {
         MvcResult result = mockMvc.perform(post("/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -319,6 +336,7 @@ class AuthSecurityIntegrationTests {
         return matcher.group(1);
     }
 
+    // Test helper method: set role
     private void setRole(String email, UserRole role) {
         int changedRows = jdbcTemplate.update(
                 "UPDATE users SET role = ? WHERE email = ?",
@@ -328,6 +346,7 @@ class AuthSecurityIntegrationTests {
         assertEquals(1, changedRows);
     }
 
+    // Test helper method: disable user
     private void disableUser(String email) {
         int changedRows = jdbcTemplate.update(
                 "UPDATE users SET enabled = false WHERE email = ?",
@@ -336,6 +355,7 @@ class AuthSecurityIntegrationTests {
         assertEquals(1, changedRows);
     }
 
+    // Test helper method: register json
     private String registerJson(String email, String displayName, String password) {
         return """
                 {
@@ -346,6 +366,7 @@ class AuthSecurityIntegrationTests {
                 """.formatted(email, displayName, password);
     }
 
+    // Test helper method: login json
     private String loginJson(String email, String password) {
         return """
                 {
@@ -355,6 +376,7 @@ class AuthSecurityIntegrationTests {
                 """.formatted(email, password);
     }
 
+    // Test helper method: product json
     private String productJson(Long categoryId) {
         return """
                 {

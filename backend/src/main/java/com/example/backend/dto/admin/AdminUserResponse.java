@@ -5,6 +5,7 @@ import com.example.backend.model.UserRole;
 
 import java.time.Instant;
 
+// Record: groups the admin user response data
 public record AdminUserResponse(
         Long id,
         String email,
@@ -16,6 +17,7 @@ public record AdminUserResponse(
         Instant createdAt,
         Instant updatedAt
 ) {
+    // Method: converts source data into this response
     public static AdminUserResponse from(AppUser user) {
         return new AdminUserResponse(
                 user.getId(),

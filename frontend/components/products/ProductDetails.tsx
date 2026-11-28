@@ -8,6 +8,7 @@ import { useCustomerCart } from "@/components/cart/CustomerCartProvider";
 import { formatProductReleaseDate } from "@/lib/date";
 import type { Product } from "@/types/product";
 
+// Function component: renders the product details
 export default function ProductDetails({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
   const { cart } = useCustomerCart();

@@ -20,9 +20,11 @@ import java.util.Base64;
 
 @Configuration
 @EnableConfigurationProperties(JwtProperties.class)
+// Configuration class: sets up jwt
 public class JwtConfig {
 
     @Bean
+    // Method: handles jwt secret key
     SecretKey jwtSecretKey(JwtProperties properties) {
         byte[] secret;
 
@@ -42,11 +44,13 @@ public class JwtConfig {
     }
 
     @Bean
+    // Method: handles jwt encoder
     JwtEncoder jwtEncoder(SecretKey secretKey) {
         return NimbusJwtEncoder.withSecretKey(secretKey).build();
     }
 
     @Bean
+    // Method: handles jwt decoder
     JwtDecoder jwtDecoder(
             SecretKey secretKey,
             JwtProperties properties

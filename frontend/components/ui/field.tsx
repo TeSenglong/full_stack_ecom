@@ -7,6 +7,7 @@ import { cn } from "cn"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 
+// Function component: renders the field set
 function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   return (
     <fieldset
@@ -20,6 +21,7 @@ function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   )
 }
 
+// Function component: renders the field legend
 function FieldLegend({
   className,
   variant = "legend",
@@ -38,6 +40,7 @@ function FieldLegend({
   )
 }
 
+// Function component: renders the field group
 function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -51,6 +54,7 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// Style variants: defines the available field styles
 const fieldVariants = cva(
   "group/field flex w-full gap-2 data-[invalid=true]:text-destructive",
   {
@@ -69,6 +73,7 @@ const fieldVariants = cva(
   }
 )
 
+// Function component: renders the field
 function Field({
   className,
   orientation = "vertical",
@@ -85,6 +90,7 @@ function Field({
   )
 }
 
+// Function component: renders the field content
 function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -98,6 +104,7 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// Function component: renders the field label
 function FieldLabel({
   className,
   ...props
@@ -115,6 +122,7 @@ function FieldLabel({
   )
 }
 
+// Function component: renders the field title
 function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -128,6 +136,7 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// Function component: renders the field description
 function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
@@ -143,6 +152,7 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
   )
 }
 
+// Function component: renders the field separator
 function FieldSeparator({
   children,
   className,
@@ -173,6 +183,7 @@ function FieldSeparator({
   )
 }
 
+// Function component: renders the field error
 function FieldError({
   className,
   children,

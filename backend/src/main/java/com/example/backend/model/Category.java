@@ -14,6 +14,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "categories")
+// Entity class: represents category data in the database
 public class Category {
 
 	@Id
@@ -36,56 +37,69 @@ public class Category {
 	@OneToMany(mappedBy = "category")
 	private List<Product> products = new ArrayList<>();
 
+	// Constructor: creates category and initializes its data
 	public Category() {
 	}
 
+	// Constructor: creates category and initializes its data
 	public Category(String name, String description) {
 		this.name = name;
 		this.description = description;
 	}
 
+	// Constructor: creates category and initializes its data
 	public Category(String name, String description, String imageUrl) {
 		this.name = name;
 		this.description = description;
 		this.imageUrl = imageUrl;
 	}
 
+	// Getter method: returns the id
 	public Long getId() {
 		return id;
 	}
 
+	// Getter method: returns the name
 	public String getName() {
 		return name;
 	}
 
+	// Setter method: updates the name
 	public void setName(String name) {
 		this.name = name;
 	}
 
+	// Getter method: returns the description
 	public String getDescription() {
 		return description;
 	}
 
+	// Setter method: updates the description
 	public void setDescription(String description) {
 		this.description = description;
 	}
 
+	// Getter method: returns the image url
 	public String getImageUrl() {
 		return imageUrl;
 	}
 
+	// Setter method: updates the image url
 	public void setImageUrl(String imageUrl) {
 		this.imageUrl = imageUrl;
 	}
 
+	// Getter method: returns the image object key
 	public String getImageObjectKey() {
 		return imageObjectKey;
 	}
 
+	// Setter method: updates the image object key
 	public void setImageObjectKey(String imageObjectKey) {
 		this.imageObjectKey = imageObjectKey;
 	}
 
+	// Getter method: returns the products
 	public List<Product> getProducts() {
 		return products;
 	}

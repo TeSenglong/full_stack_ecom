@@ -44,6 +44,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 @Import(AccountProfileIntegrationTests.StorageTestConfig.class)
+// Test class: checks account profile integration behavior
 class AccountProfileIntegrationTests {
 
     private static final String PASSWORD = "correct-password-123";
@@ -63,12 +64,14 @@ class AccountProfileIntegrationTests {
     private FakeAvatarStorage avatarStorage;
 
     @BeforeEach
+    // Test helper method: clean database
     void cleanDatabase() {
         userRepository.deleteAll();
         avatarStorage.reset();
     }
 
     @Test
+    // Test method: checks that guest cannot access profile or upload avatar
     void guestCannotAccessProfileOrUploadAvatar() throws Exception {
         mockMvc.perform(get("/account"))
                 .andExpect(status().isUnauthorized());
@@ -84,6 +87,7 @@ class AccountProfileIntegrationTests {
     }
 
     @Test
+    // Test method: checks that user can read profile and manage only their own avatar
     void userCanReadProfileAndManageOnlyTheirOwnAvatar() throws Exception {
         AppUser user = register("profile-user@example.com");
         AppUser otherUser = register("other-user@example.com");
@@ -128,6 +132,7 @@ class AccountProfileIntegrationTests {
     }
 
     @Test
+    // Test method: checks that admin can manage their own avatar
     void adminCanManageTheirOwnAvatar() throws Exception {
         AppUser admin = register("profile-admin@example.com");
         setRole(admin.getEmail(), UserRole.ADMIN);
@@ -143,6 +148,7 @@ class AccountProfileIntegrationTests {
     }
 
     @Test
+    // Test method: checks that user must confirm password to deactivate account
     void userMustConfirmPasswordToDeactivateAccount() throws Exception {
         AppUser user = register("deactivate-password@example.com");
         String token = loginAndGetToken(user.getEmail());
@@ -158,6 +164,7 @@ class AccountProfileIntegrationTests {
     }
 
     @Test
+    // Test method: checks that user can deactivate account and existing token stops working
     void userCanDeactivateAccountAndExistingTokenStopsWorking() throws Exception {
         AppUser user = register("deactivate-user@example.com");
         String token = loginAndGetToken(user.getEmail());
@@ -186,6 +193,7 @@ class AccountProfileIntegrationTests {
     }
 
     @Test
+    // Test method: checks that administrator cannot deactivate from storefront
     void administratorCannotDeactivateFromStorefront() throws Exception {
         AppUser admin = register("deactivate-admin@example.com");
         setRole(admin.getEmail(), UserRole.ADMIN);
@@ -203,6 +211,7 @@ class AccountProfileIntegrationTests {
         assertTrue(userRepository.findById(admin.getId()).orElseThrow().isEnabled());
     }
 
+    // Test helper method: register
     private AppUser register(String email) throws Exception {
         mockMvc.perform(post("/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -218,6 +227,7 @@ class AccountProfileIntegrationTests {
         return userRepository.findByEmailIgnoreCase(email).orElseThrow();
     }
 
+    // Test helper method: login and get token
     private String loginAndGetToken(String email) throws Exception {
         MvcResult result = mockMvc.perform(post("/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -235,6 +245,7 @@ class AccountProfileIntegrationTests {
         return matcher.group(1);
     }
 
+    // Test helper method: set role
     private void setRole(String email, UserRole role) {
         assertEquals(1, jdbcTemplate.update(
                 "UPDATE users SET role = ? WHERE email = ?",
@@ -243,6 +254,7 @@ class AccountProfileIntegrationTests {
         ));
     }
 
+    // Test helper method: png file
     private MockMultipartFile pngFile(String name) {
         return new MockMultipartFile(
                 "file",
@@ -253,35 +265,42 @@ class AccountProfileIntegrationTests {
     }
 
     @TestConfiguration(proxyBeanMethods = false)
+    // Configuration class: sets up storage test
     static class StorageTestConfig {
 
         @Bean
         @Primary
+        // Test helper method: fake avatar storage
         FakeAvatarStorage fakeAvatarStorage() {
             return new FakeAvatarStorage();
         }
     }
 
+    // Class: manages fake avatar storage behavior
     static final class FakeAvatarStorage implements AvatarStorage {
 
         private final AtomicInteger sequence = new AtomicInteger();
         private final List<String> deletedKeys = new ArrayList<>();
 
         @Override
+        // Test helper method: upload
         public StoredAvatar upload(Long userId, MultipartFile file) {
             String key = "users/" + userId + "/avatar-" + sequence.incrementAndGet() + ".png";
             return new StoredAvatar("https://cdn.example/profile-images/" + key, key);
         }
 
         @Override
+        // Test helper method: delete
         public void delete(String objectKey) {
             deletedKeys.add(objectKey);
         }
 
+        // Test helper method: deleted keys
         List<String> deletedKeys() {
             return List.copyOf(deletedKeys);
         }
 
+        // Test helper method: reset
         void reset() {
             sequence.set(0);
             deletedKeys.clear();

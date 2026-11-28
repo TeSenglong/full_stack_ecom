@@ -25,13 +25,20 @@ import {
 } from "@/components/ui/tooltip"
 import { PanelLeftIcon } from "lucide-react"
 
+// String constant: stores the sidebar cookie name
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
+// Number constant: sets the sidebar cookie max age
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
+// String constant: stores the sidebar width
 const SIDEBAR_WIDTH = "16rem"
+// String constant: stores the sidebar width mobile
 const SIDEBAR_WIDTH_MOBILE = "18rem"
+// String constant: stores the sidebar width icon
 const SIDEBAR_WIDTH_ICON = "3rem"
+// String constant: stores the sidebar keyboard shortcut
 const SIDEBAR_KEYBOARD_SHORTCUT = "b"
 
+// Type alias: describes the allowed sidebar context props values
 type SidebarContextProps = {
   state: "expanded" | "collapsed"
   open: boolean
@@ -42,8 +49,10 @@ type SidebarContextProps = {
   toggleSidebar: () => void
 }
 
+// React context: shares sidebar data with child components
 const SidebarContext = React.createContext<SidebarContextProps | null>(null)
 
+// Custom hook: reads the sidebar context
 function useSidebar() {
   const context = React.useContext(SidebarContext)
   if (!context) {
@@ -53,6 +62,7 @@ function useSidebar() {
   return context
 }
 
+// Function component: renders the sidebar provider
 function SidebarProvider({
   defaultOpen = true,
   open: openProp,
@@ -73,6 +83,7 @@ function SidebarProvider({
   // We use openProp and setOpenProp for control from outside the component.
   const [_open, _setOpen] = React.useState(defaultOpen)
   const open = openProp ?? _open
+  // useCallback hook: keeps a reusable function to handle set open
   const setOpen = React.useCallback(
     (value: boolean | ((value: boolean) => boolean)) => {
       const openState = typeof value === "function" ? value(open) : value
@@ -95,6 +106,7 @@ function SidebarProvider({
 
   // Adds a keyboard shortcut to toggle the sidebar.
   React.useEffect(() => {
+    // Arrow function: handles handle key down
     const handleKeyDown = (event: KeyboardEvent) => {
       if (
         event.key === SIDEBAR_KEYBOARD_SHORTCUT &&
@@ -149,6 +161,7 @@ function SidebarProvider({
   )
 }
 
+// Function component: renders the sidebar
 function Sidebar({
   side = "left",
   variant = "sidebar",
@@ -251,6 +264,7 @@ function Sidebar({
   )
 }
 
+// Function component: renders the sidebar trigger
 function SidebarTrigger({
   className,
   onClick,
@@ -277,6 +291,7 @@ function SidebarTrigger({
   )
 }
 
+// Function component: renders the sidebar rail
 function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
   const { toggleSidebar } = useSidebar()
 
@@ -302,6 +317,7 @@ function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
   )
 }
 
+// Function component: renders the sidebar inset
 function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
   return (
     <main
@@ -315,6 +331,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
   )
 }
 
+// Function component: renders the sidebar input
 function SidebarInput({
   className,
   ...props
@@ -329,6 +346,7 @@ function SidebarInput({
   )
 }
 
+// Function component: renders the sidebar header
 function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -340,6 +358,7 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// Function component: renders the sidebar footer
 function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -351,6 +370,7 @@ function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// Function component: renders the sidebar separator
 function SidebarSeparator({
   className,
   ...props
@@ -365,6 +385,7 @@ function SidebarSeparator({
   )
 }
 
+// Function component: renders the sidebar content
 function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -379,6 +400,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// Function component: renders the sidebar group
 function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -390,6 +412,7 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// Function component: renders the sidebar group label
 function SidebarGroupLabel({
   className,
   render,
@@ -414,6 +437,7 @@ function SidebarGroupLabel({
   })
 }
 
+// Function component: renders the sidebar group action
 function SidebarGroupAction({
   className,
   render,
@@ -438,6 +462,7 @@ function SidebarGroupAction({
   })
 }
 
+// Function component: renders the sidebar group content
 function SidebarGroupContent({
   className,
   ...props
@@ -452,6 +477,7 @@ function SidebarGroupContent({
   )
 }
 
+// Function component: renders the sidebar menu
 function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
   return (
     <ul
@@ -463,6 +489,7 @@ function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
   )
 }
 
+// Function component: renders the sidebar menu item
 function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
@@ -474,6 +501,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
   )
 }
 
+// Style variants: defines the available sidebar menu button styles
 const sidebarMenuButtonVariants = cva(
   "peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
   {
@@ -496,6 +524,7 @@ const sidebarMenuButtonVariants = cva(
   }
 )
 
+// Function component: renders the sidebar menu button
 function SidebarMenuButton({
   render,
   isActive = false,
@@ -550,6 +579,7 @@ function SidebarMenuButton({
   )
 }
 
+// Function component: renders the sidebar menu action
 function SidebarMenuAction({
   className,
   render,
@@ -580,6 +610,7 @@ function SidebarMenuAction({
   })
 }
 
+// Function component: renders the sidebar menu badge
 function SidebarMenuBadge({
   className,
   ...props
@@ -597,6 +628,7 @@ function SidebarMenuBadge({
   )
 }
 
+// Function component: renders the sidebar menu skeleton
 function SidebarMenuSkeleton({
   className,
   showIcon = false,
@@ -635,6 +667,7 @@ function SidebarMenuSkeleton({
   )
 }
 
+// Function component: renders the sidebar menu sub
 function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
   return (
     <ul
@@ -649,6 +682,7 @@ function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
   )
 }
 
+// Function component: renders the sidebar menu sub item
 function SidebarMenuSubItem({
   className,
   ...props
@@ -663,6 +697,7 @@ function SidebarMenuSubItem({
   )
 }
 
+// Function component: renders the sidebar menu sub button
 function SidebarMenuSubButton({
   render,
   size = "md",

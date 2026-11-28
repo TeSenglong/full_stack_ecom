@@ -24,6 +24,7 @@ import java.time.Instant;
                 columnNames = {"user_id", "product_id"}
         )
 )
+// Entity class: represents cart item data in the database
 public class CartItem {
 
     @Id
@@ -55,9 +56,11 @@ public class CartItem {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
+    // Constructor: creates cart item and initializes its data
     public CartItem() {
     }
 
+    // Constructor: creates cart item and initializes its data
     public CartItem(AppUser user, Product product, int quantity) {
         this.user = user;
         this.product = product;
@@ -65,6 +68,7 @@ public class CartItem {
     }
 
     @PrePersist
+    // Method: handles on create
     void onCreate() {
         Instant now = Instant.now();
         createdAt = now;
@@ -72,42 +76,52 @@ public class CartItem {
     }
 
     @PreUpdate
+    // Method: handles on update
     void onUpdate() {
         updatedAt = Instant.now();
     }
 
+    // Getter method: returns the id
     public Long getId() {
         return id;
     }
 
+    // Getter method: returns the user
     public AppUser getUser() {
         return user;
     }
 
+    // Setter method: updates the user
     public void setUser(AppUser user) {
         this.user = user;
     }
 
+    // Getter method: returns the product
     public Product getProduct() {
         return product;
     }
 
+    // Setter method: updates the product
     public void setProduct(Product product) {
         this.product = product;
     }
 
+    // Getter method: returns the quantity
     public int getQuantity() {
         return quantity;
     }
 
+    // Setter method: updates the quantity
     public void setQuantity(int quantity) {
         this.quantity = quantity;
     }
 
+    // Getter method: returns the created at
     public Instant getCreatedAt() {
         return createdAt;
     }
 
+    // Getter method: returns the updated at
     public Instant getUpdatedAt() {
         return updatedAt;
     }

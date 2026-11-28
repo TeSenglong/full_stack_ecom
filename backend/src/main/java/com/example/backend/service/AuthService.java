@@ -16,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Locale;
 
 @Service
+// Service class: manages auth operations
 public class AuthService {
 
     private final AppUserRepository userRepository;
@@ -23,6 +24,7 @@ public class AuthService {
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
 
+    // Constructor: creates auth service and initializes its data
     public AuthService(
             AppUserRepository userRepository,
             PasswordEncoder passwordEncoder,
@@ -36,6 +38,7 @@ public class AuthService {
     }
 
     @Transactional
+    // Method: handles register
     public UserResponse register(RegisterRequest request) {
         String email = normalizeEmail(request.email());
 
@@ -55,6 +58,7 @@ public class AuthService {
     }
 
     @Transactional(readOnly = true)
+    // Method: handles login
     public AuthResponse login(LoginRequest request) {
         String email = normalizeEmail(request.email());
 
@@ -81,6 +85,7 @@ public class AuthService {
         );
     }
 
+    // Method: handles normalize email
     private String normalizeEmail(String email) {
         return email.trim().toLowerCase(Locale.ROOT);
     }

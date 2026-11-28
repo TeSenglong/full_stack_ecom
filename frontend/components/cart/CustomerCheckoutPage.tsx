@@ -15,11 +15,13 @@ import { useAuth } from "@/hooks/useAuth";
 import { checkout } from "@/lib/api/orders";
 import type { Order } from "@/types/order";
 
+// Number formatter: displays amounts in US dollars
 const currency = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
 });
 
+// Function component: renders the customer checkout page
 export default function CustomerCheckoutPage() {
   const { user, loading: authLoading } = useAuth();
   const {
@@ -32,6 +34,7 @@ export default function CustomerCheckoutPage() {
   const [error, setError] = useState("");
   const [completedOrder, setCompletedOrder] = useState<Order | null>(null);
 
+  // Function: handles form submission
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");

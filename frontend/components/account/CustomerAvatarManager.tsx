@@ -15,9 +15,12 @@ import {
   uploadAccountAvatar,
 } from "@/lib/api/account";
 
+// Number constant: sets the max avatar size
 const MAX_AVATAR_SIZE = 5 * 1024 * 1024;
+// Set: stores unique allowed types values
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 
+// Function: gets initials from a name
 function initials(name: string) {
   return name
     .trim()
@@ -27,6 +30,7 @@ function initials(name: string) {
     .join("") || "U";
 }
 
+// Function component: renders the customer avatar manager
 export default function CustomerAvatarManager() {
   const { user, updateCurrentUser } = useAuth();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -38,6 +42,7 @@ export default function CustomerAvatarManager() {
     return null;
   }
 
+  // Async function: handles the selected avatar file
   async function handleFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     event.target.value = "";
@@ -71,6 +76,7 @@ export default function CustomerAvatarManager() {
     }
   }
 
+  // Async function: removes the customer avatar
   async function removeAvatar() {
     if (!user?.avatarUrl || !window.confirm("Remove your profile photo?")) {
       return;

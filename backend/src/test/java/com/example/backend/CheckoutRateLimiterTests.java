@@ -10,9 +10,11 @@ import java.time.Duration;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+// Test class: checks checkout rate limiter behavior
 class CheckoutRateLimiterTests {
 
     @Test
+    // Test method: checks that limits repeated checkout attempts per user
     void limitsRepeatedCheckoutAttemptsPerUser() {
         CheckoutRateLimiter limiter = new CheckoutRateLimiter(
                 new CheckoutRateLimitProperties(

@@ -3,10 +3,14 @@
 import { useSyncExternalStore } from "react"
 import { useTheme } from "next-themes"
 
+// Arrow function: provides a no-op subscription for hydration detection
 const subscribe = () => () => {}
+// Arrow function: returns true for client hydration detection
 const getClientSnapshot = () => true
+// Arrow function: returns false for server hydration detection
 const getServerSnapshot = () => false
 
+// Function component: renders the theme toggle
 export default function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
   const mounted = useSyncExternalStore(

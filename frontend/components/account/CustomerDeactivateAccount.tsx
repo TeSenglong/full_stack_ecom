@@ -11,12 +11,14 @@ import { toast } from "sonner"
 
 import { deactivateAccount } from "@/lib/api/account"
 
+// Function component: renders the customer deactivate account
 export default function CustomerDeactivateAccount() {
   const [expanded, setExpanded] = useState(false)
   const [password, setPassword] = useState("")
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState("")
 
+  // Async function: handles form submission
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
 

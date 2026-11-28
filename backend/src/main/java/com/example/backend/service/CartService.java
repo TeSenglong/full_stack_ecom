@@ -18,12 +18,14 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
+// Service class: manages cart operations
 public class CartService {
 
     private final CartItemRepository cartItemRepository;
     private final ProductRepository productRepository;
     private final AppUserRepository userRepository;
 
+    // Constructor: creates cart service and initializes its data
     public CartService(
             CartItemRepository cartItemRepository,
             ProductRepository productRepository,
@@ -35,6 +37,7 @@ public class CartService {
     }
 
     @Transactional(readOnly = true)
+    // Getter method: returns the cart
     public CartSummaryResponse getCart(Long userId) {
         List<CartItemResponse> items = cartItemRepository.findByUserIdOrderByCreatedAtAsc(userId)
                 .stream()
@@ -45,6 +48,7 @@ public class CartService {
     }
 
     @Transactional
+    // Method: handles add to cart
     public CartItemResponse addToCart(Long userId, AddToCartRequest request) {
         Product product = productRepository.findById(request.productId())
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: " + request.productId()));
@@ -94,6 +98,7 @@ public class CartService {
     }
 
     @Transactional
+    // Method: handles update quantity
     public CartItemResponse updateQuantity(Long userId, Long cartItemId, int quantity) {
         CartItem item = cartItemRepository.findByIdAndUserId(cartItemId, userId)
                 .orElseThrow(() -> new ResourceNotFoundException("Cart item not found with id: " + cartItemId));
@@ -112,6 +117,7 @@ public class CartService {
     }
 
     @Transactional
+    // Method: handles remove item
     public void removeItem(Long userId, Long cartItemId) {
         CartItem item = cartItemRepository.findByIdAndUserId(cartItemId, userId)
                 .orElseThrow(() -> new ResourceNotFoundException("Cart item not found with id: " + cartItemId));
@@ -120,10 +126,12 @@ public class CartService {
     }
 
     @Transactional
+    // Method: handles clear cart
     public void clearCart(Long userId) {
         cartItemRepository.deleteByUserId(userId);
     }
 
+    // Method: handles validate quantity
     private void validateQuantity(int quantity) {
         if (quantity > ShoppingLimits.MAX_QUANTITY_PER_PRODUCT) {
             throw new BadRequestException(

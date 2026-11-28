@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cn } from "cn"
 
+// Function component: renders the label
 function Label({ className, ...props }: React.ComponentProps<"label">) {
   return (
     <label

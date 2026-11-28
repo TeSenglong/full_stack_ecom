@@ -9,15 +9,18 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 @Service
+// Service class: manages app user details operations
 public class AppUserDetailsService implements UserDetailsService {
 
     private final AppUserRepository userRepository;
 
+    // Constructor: creates app user details service and initializes its data
     public AppUserDetailsService(AppUserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
     @Override
+    // Method: loads a user for authentication
     public UserDetails loadUserByUsername(String email) {
         AppUser user = userRepository.findByEmailIgnoreCase(email)
                 .orElseThrow(() ->

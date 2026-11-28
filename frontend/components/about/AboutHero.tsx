@@ -1,13 +1,19 @@
 "use client";
 
+import AosReveal from "@/components/AosReveal";
+
 import Image from "next/image";
 import Link from "next/link";
 import HeroReveal from "@/components/home/HeroReveal";
 import { useLanguage } from "@/app/provider/languageProvider";
+import { useAuth } from "@/hooks/useAuth";
 
+// Function component: renders the about hero
 export default function AboutHero() {
   const { messages } = useLanguage();
   const text = messages.about.hero;
+  const { user } = useAuth();
+  const isLoggedIn = Boolean(user);
 
   return (
     <section className="mx-auto max-w-350 px-5 pb-20 pt-10 md:px-8 lg:px-12">
@@ -20,11 +26,19 @@ export default function AboutHero() {
           <h1 className="max-w-xl font-serif text-5xl font-semibold leading-[1.02] tracking-tight md:text-7xl">{text.title}</h1>
           <p className="mt-7 max-w-lg text-[17px] leading-relaxed text-on-brand/80">{text.description}</p>
           <HeroReveal className="mt-9 flex flex-wrap gap-4 [animation-delay:200ms]">
-            <Link href="/products" className="rounded bg-secondary px-6 py-3 text-sm font-semibold text-on-secondary">{text.exploreProducts}</Link>
+            <Link
+              href={isLoggedIn ? "/products" : "/login"}
+              className="rounded bg-secondary px-6 py-3 text-sm font-semibold text-on-secondary"
+            >
+              {isLoggedIn ? text.exploreProducts : text.loginForFeatures}
+            </Link>
             <a href="#story" className="flex items-center gap-2 px-2 py-3 text-sm font-semibold">{text.readStory} <span className="material-symbols-outlined text-[17px]">south</span></a>
           </HeroReveal>
         </div>
-        <div className="relative min-h-120 bg-primary-container lg:min-h-full">
+        <AosReveal
+          animation="fade-right"
+          className="relative min-h-120 bg-primary-container lg:min-h-full"
+        >
           <Image
             src="https://lzfudmcajnsccibezqgb.supabase.co/storage/v1/object/public/image/profile-cover.jpg"
             alt={text.imageAlt}
@@ -38,7 +52,7 @@ export default function AboutHero() {
             <p className="font-serif text-xl font-semibold">{text.imageTitle}</p>
             <p className="mt-2 text-xs uppercase tracking-widest text-on-surface-variant">{text.imageDescription}</p>
           </HeroReveal>
-        </div>
+        </AosReveal>
       </div>
     </section>
   );

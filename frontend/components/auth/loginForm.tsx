@@ -18,16 +18,19 @@ import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
 import { roleHomePath } from "@/lib/auth/roles";
 
+// Interface: defines the login form props data structure
 interface LoginFormProps {
     className?: string;
 }
 
+// Function component: renders the login form
 export function LoginForm({ className }: LoginFormProps) {
     const { login } = useAuth();
 
     const [error, setError] = useState("");
     const [submitting, setSubmitting] = useState(false);
 
+    // Async function: handles form submission
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
 

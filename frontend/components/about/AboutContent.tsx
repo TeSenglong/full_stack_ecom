@@ -6,6 +6,7 @@ import OurStory from "@/components/about/OurStory";
 import DashboardSection from "@/components/about/DashboardSection";
 import ValuesSection from "@/components/about/ValuesSection";
 
+// Function component: renders the about content
 export default function AboutContent() {
   const { language } = useLanguage();
 

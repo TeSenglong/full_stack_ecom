@@ -23,6 +23,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SpringBootTest
 @ActiveProfiles("test")
+// Test class: checks product service integration behavior
 class ProductServiceIntegrationTests {
 
 	@Autowired
@@ -38,12 +39,14 @@ class ProductServiceIntegrationTests {
 	private CategoryRepository categoryRepository;
 
 	@BeforeEach
+	// Test helper method: clean database
 	void cleanDatabase() {
 		productRepository.deleteAll();
 		categoryRepository.deleteAll();
 	}
 
 	@Test
+	// Test method: checks that product crud generates sku and maintains category relationship
 	void productCrudGeneratesSkuAndMaintainsCategoryRelationship() {
 		CategoryResponse electronics = categoryService.create(
 				new CategoryRequest("Electronics", "Electronic products")

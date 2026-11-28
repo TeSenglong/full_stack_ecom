@@ -5,6 +5,7 @@ import com.example.backend.model.Product;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+// Record: groups the product response data
 public record ProductResponse(
 		Long id,
 		String name,
@@ -18,6 +19,7 @@ public record ProductResponse(
 		LocalDate releaseDate,
 		CategorySummary category
 ) {
+	// Method: converts source data into this response
 	public static ProductResponse from(Product product) {
 		return new ProductResponse(
 				product.getId(),
@@ -34,6 +36,7 @@ public record ProductResponse(
 		);
 	}
 
+	// Record: groups the category summary data
 	public record CategorySummary(Long id, String name) {
 	}
 }

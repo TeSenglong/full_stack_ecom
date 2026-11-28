@@ -4,6 +4,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.util.unit.DataSize;
 
 @ConfigurationProperties(prefix = "app.storage.avatar")
+// Record: groups the avatar storage properties data
 public record AvatarStorageProperties(
         boolean enabled,
         String endpoint,

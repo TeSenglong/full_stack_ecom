@@ -5,5 +5,6 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @EnableConfigurationProperties(CheckoutRateLimitProperties.class)
+// Configuration class: sets up checkout rate limit
 public class CheckoutRateLimitConfig {
 }

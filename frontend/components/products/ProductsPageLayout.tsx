@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+// Function component: renders the products page layout
 export default function ProductsPageLayout({ children }: { children: ReactNode }) {
   return (
     <main className="min-h-screen bg-surface">

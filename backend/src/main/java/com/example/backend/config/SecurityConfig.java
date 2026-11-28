@@ -32,14 +32,17 @@ import java.util.List;
 
 @Configuration
 @EnableWebSecurity
+// Configuration class: sets up security
 public class SecurityConfig {
 
     @Bean
+    // Method: creates the password encoder
     PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder(12);
     }
 
     @Bean
+    // Method: handles authentication manager
     AuthenticationManager authenticationManager(
             UserDetailsService userDetailsService,
             PasswordEncoder passwordEncoder
@@ -53,6 +56,7 @@ public class SecurityConfig {
     }
 
     @Bean
+    // Method: handles api authentication entry point
     AuthenticationEntryPoint apiAuthenticationEntryPoint(
             ObjectMapper objectMapper
     ) {
@@ -69,6 +73,7 @@ public class SecurityConfig {
     }
 
     @Bean
+    // Method: handles api access denied handler
     AccessDeniedHandler apiAccessDeniedHandler(ObjectMapper objectMapper) {
         return (request, response, exception) -> writeSecurityError(
                 objectMapper,
@@ -80,6 +85,7 @@ public class SecurityConfig {
     }
 
     @Bean
+    // Method: configures request authentication and access rules
     SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             AppJwtAuthenticationConverter jwtAuthenticationConverter,
@@ -187,6 +193,7 @@ public class SecurityConfig {
                 .build();
     }
 
+    // Method: handles write security error
     private static void writeSecurityError(
             ObjectMapper objectMapper,
             HttpServletRequest request,

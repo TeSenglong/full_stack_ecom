@@ -13,11 +13,13 @@ import java.time.Instant;
 import java.util.List;
 
 @Service
+// Service class: manages jwt operations
 public class JwtService {
 
     private final JwtEncoder jwtEncoder;
     private final JwtProperties properties;
 
+    // Constructor: creates jwt service and initializes its data
     public JwtService(
             JwtEncoder jwtEncoder,
             JwtProperties properties
@@ -26,6 +28,7 @@ public class JwtService {
         this.properties = properties;
     }
 
+    // Method: handles issue access token
     public IssuedToken issueAccessToken(AppUser user) {
         Instant issuedAt = Instant.now();
         Instant expiresAt = issuedAt.plus(properties.accessTokenTtl());
@@ -53,6 +56,7 @@ public class JwtService {
         );
     }
 
+    // Record: groups the issued token data
     public record IssuedToken(
             String value,
             long expiresInSeconds

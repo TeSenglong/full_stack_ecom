@@ -15,6 +15,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 
+// Class: manages s3 image object storage behavior
 final class S3ImageObjectStorage {
 
     private static final Map<String, String> SUPPORTED_TYPES = Map.of(
@@ -27,6 +28,7 @@ final class S3ImageObjectStorage {
     private final S3ImageStorageProperties properties;
     private final String imageName;
 
+    // Constructor: creates s3 image object storage and initializes its data
     S3ImageObjectStorage(
             S3Client s3Client,
             S3ImageStorageProperties properties,
@@ -37,6 +39,7 @@ final class S3ImageObjectStorage {
         this.imageName = imageName;
     }
 
+    // Method: handles upload
     StoredObject upload(MultipartFile file, String objectKeyPrefix) {
         ValidatedImage image = readAndValidate(file);
         String objectKey = objectKeyPrefix + UUID.randomUUID() + "." + image.extension();
@@ -61,6 +64,7 @@ final class S3ImageObjectStorage {
         return new StoredObject(publicUrl(objectKey), objectKey);
     }
 
+    // Method: handles delete
     void delete(String objectKey) {
         if (objectKey == null || objectKey.isBlank()) {
             return;
@@ -79,6 +83,7 @@ final class S3ImageObjectStorage {
         }
     }
 
+    // Method: handles read and validate
     private ValidatedImage readAndValidate(MultipartFile file) {
         if (file == null || file.isEmpty()) {
             throw new BadRequestException(imageName + " is required");
@@ -112,6 +117,7 @@ final class S3ImageObjectStorage {
         }
     }
 
+    // Method: handles matches signature
     private boolean matchesSignature(String contentType, byte[] content) {
         return switch (contentType) {
             case "image/jpeg" -> content.length >= 3
@@ -140,14 +146,17 @@ final class S3ImageObjectStorage {
         };
     }
 
+    // Method: handles public url
     private String publicUrl(String objectKey) {
         String baseUrl = properties.publicBaseUrl().replaceAll("/+$", "");
         return baseUrl + "/" + properties.bucket() + "/" + objectKey;
     }
 
+    // Record: groups the stored object data
     record StoredObject(String url, String objectKey) {
     }
 
+    // Record: groups the validated image data
     private record ValidatedImage(byte[] content, String contentType, String extension) {
     }
 }

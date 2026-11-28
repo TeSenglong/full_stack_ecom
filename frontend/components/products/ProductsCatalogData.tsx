@@ -5,7 +5,9 @@ import ProductsCatalog from "@/components/products/ProductsCatalog";
 import { getProductCatalog } from "@/lib/api/products";
 import type { ProductCatalog, ProductPage } from "@/types/product";
 
+// Number constant: sets the products per page
 const PRODUCTS_PER_PAGE = 12;
+// Set: stores unique catalog sorts values
 const CATALOG_SORTS = new Set([
   "featured",
   "newest",
@@ -14,6 +16,7 @@ const CATALOG_SORTS = new Set([
   "name",
 ]);
 
+// Interface: defines the products search params data structure
 export interface ProductsSearchParams {
   q?: string | string[];
   category?: string | string[];
@@ -21,15 +24,18 @@ export interface ProductsSearchParams {
   page?: string | string[];
 }
 
+// Function: gets the first URL parameter value
 function firstValue(value?: string | string[]) {
   return Array.isArray(value) ? value[0] : value;
 }
 
+// Function: reads a valid page number
 function pageNumber(value?: string | string[]) {
   const parsed = Number.parseInt(firstValue(value) ?? "1", 10);
   return Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
 }
 
+// Function: builds a filtered catalog URL
 function catalogHref(
   search: string,
   category: string,
@@ -47,6 +53,7 @@ function catalogHref(
   return query ? `/products?${query}` : "/products";
 }
 
+// Function: creates an empty product page
 function emptyProductPage(page: number): ProductPage {
   return {
     page: page - 1,
@@ -59,6 +66,7 @@ function emptyProductPage(page: number): ProductPage {
   };
 }
 
+// Function component: loads data for products catalog data
 export default async function ProductsCatalogData({
   searchParams,
 }: {

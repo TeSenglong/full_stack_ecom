@@ -12,18 +12,23 @@ import org.springframework.data.domain.Pageable;
 import java.util.List;
 import java.util.Optional;
 
+// Interface: defines the product repository operations
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
+	// Boolean method: checks for a match by sku
 	boolean existsBySku(String sku);
 
+	// Boolean method: checks for a match by category id
 	boolean existsByCategoryId(Long categoryId);
 
 	@EntityGraph(attributePaths = "category")
 	@Override
+	// Query method: finds all
 	List<Product> findAll();
 
 	@EntityGraph(attributePaths = "category")
 	@Override
+	// Query method: finds all
 	Page<Product> findAll(Pageable pageable);
 
 	@EntityGraph(attributePaths = "category")
@@ -63,6 +68,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 					and (:category = '' or lower(c.name) = lower(:category))
 					"""
 	)
+	// Query method: finds catalog
 	Page<Product> findCatalog(
 			@Param("query") String query,
 			@Param("category") String category,
@@ -72,8 +78,10 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
 	@EntityGraph(attributePaths = "category")
 	@Override
+	// Query method: finds by id
 	Optional<Product> findById(Long id);
 
+	// Query method: finds by sku
 	Optional<Product> findBySku(String sku);
 
 	@Modifying(flushAutomatically = true)
@@ -84,6 +92,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 			where p.id = :productId
 			  and p.stockQuantity >= :quantity
 			""")
+	// Method: handles deduct stock
 	int deductStock(
 			@Param("productId") Long productId,
 			@Param("quantity") int quantity
@@ -96,6 +105,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 			    p.version = p.version + 1
 			where p.id = :productId
 			""")
+	// Method: handles restore stock
 	int restoreStock(
 			@Param("productId") Long productId,
 			@Param("quantity") int quantity

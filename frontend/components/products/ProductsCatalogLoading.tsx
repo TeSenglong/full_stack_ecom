@@ -1,5 +1,6 @@
 import ProductSkeleton from "@/components/products/ProductSkeleton";
 
+// Function component: renders the products catalog loading
 export default function ProductsCatalogLoading() {
   return (
     <section

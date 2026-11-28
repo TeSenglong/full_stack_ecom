@@ -10,12 +10,14 @@ import java.time.Duration;
 
 @Validated
 @ConfigurationProperties(prefix = "app.security.rate-limit")
+// Record: groups the auth rate limit properties data
 public record AuthRateLimitProperties(
         boolean enabled,
         @Min(1) int cacheMaxEntries,
         @Valid @NotNull Limit login,
         @Valid @NotNull Limit registration
 ) {
+    // Record: groups the limit data
     public record Limit(
             @Min(1) long perIdentityCapacity,
             @Min(1) long globalCapacity,

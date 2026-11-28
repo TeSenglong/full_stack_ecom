@@ -4,6 +4,7 @@ import { useRender } from "@base-ui/react/use-render"
 import { cn } from "cn"
 import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 
+// Function component: renders the breadcrumb
 function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
   return (
     <nav
@@ -15,6 +16,7 @@ function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
   )
 }
 
+// Function component: renders the breadcrumb list
 function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
   return (
     <ol
@@ -28,6 +30,7 @@ function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
   )
 }
 
+// Function component: renders the breadcrumb item
 function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
@@ -38,6 +41,7 @@ function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
   )
 }
 
+// Function component: renders the breadcrumb link
 function BreadcrumbLink({
   className,
   render,
@@ -58,6 +62,7 @@ function BreadcrumbLink({
   })
 }
 
+// Function component: renders the breadcrumb page
 function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
@@ -71,6 +76,7 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
   )
 }
 
+// Function component: renders the breadcrumb separator
 function BreadcrumbSeparator({
   children,
   className,
@@ -91,6 +97,7 @@ function BreadcrumbSeparator({
   )
 }
 
+// Function component: renders the breadcrumb ellipsis
 function BreadcrumbEllipsis({
   className,
   ...props

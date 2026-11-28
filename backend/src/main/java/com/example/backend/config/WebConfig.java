@@ -8,15 +8,18 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import java.util.List;
 
 @Configuration
+// Configuration class: sets up web
 public class WebConfig implements WebMvcConfigurer {
 
 	private final List<String> allowedOrigins;
 
+	// Constructor: creates web config and initializes its data
 	public WebConfig(@Value("${app.cors.allowed-origins}") List<String> allowedOrigins) {
 		this.allowedOrigins = allowedOrigins;
 	}
 
 	@Override
+	// Method: configures cross-origin request mappings
 	public void addCorsMappings(CorsRegistry registry) {
 		registry.addMapping("/**")
 				.allowedOrigins(allowedOrigins.toArray(String[]::new))

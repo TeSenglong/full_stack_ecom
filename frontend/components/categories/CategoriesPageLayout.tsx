@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+// Function component: renders the categories page layout
 export default function CategoriesPageLayout({ children }: { children: ReactNode }) {
   return (
     <main className="min-h-screen bg-surface">

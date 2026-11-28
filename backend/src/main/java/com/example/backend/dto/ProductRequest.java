@@ -11,6 +11,7 @@ import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+// Record: groups the product request data
 public record ProductRequest(
 		@NotBlank @Size(max = 200) String name,
 		@Size(max = 4000) String description,

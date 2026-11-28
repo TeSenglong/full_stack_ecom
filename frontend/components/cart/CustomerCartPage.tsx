@@ -17,11 +17,13 @@ import { useCustomerCart } from "@/components/cart/CustomerCartProvider";
 import ProgressiveImage from "@/components/products/ProgressiveImage";
 import { useAuth } from "@/hooks/useAuth";
 
+// Number formatter: displays amounts in US dollars
 const currency = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
 });
 
+// Function component: renders the customer cart page
 export default function CustomerCartPage() {
   const { user, loading: authLoading } = useAuth();
   const {
@@ -36,10 +38,12 @@ export default function CustomerCartPage() {
   const [pendingItemId, setPendingItemId] = useState<number | null>(null);
   const [clearing, setClearing] = useState(false);
 
+  // Function: updates a cart item quantity
   function changeQuantity(itemId: number, quantity: number) {
     updateItemOptimistically(itemId, quantity);
   }
 
+  // Function: removes a cart item
   async function remove(itemId: number) {
     setPendingItemId(itemId);
 
@@ -53,6 +57,7 @@ export default function CustomerCartPage() {
     }
   }
 
+  // Function: clears the cart
   async function clear() {
     setClearing(true);
 

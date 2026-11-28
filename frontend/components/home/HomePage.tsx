@@ -1,5 +1,7 @@
 "use client";
 
+import AosReveal from "@/components/AosReveal";
+
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense, use } from "react";
@@ -8,12 +10,14 @@ import { A11y, Keyboard, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useLanguage } from "@/app/provider/languageProvider";
 
+import DashboardSection from "@/components/about/DashboardSection";
 import ProductShowcase from "@/components/home/ProductShowcase";
 import HeroReveal from "@/components/home/HeroReveal";
 import ProductSkeleton from "@/components/products/ProductSkeleton";
 import ProgressiveImage from "@/components/products/ProgressiveImage";
 import type { Category, ProductPage } from "@/types/product";
 
+// Array: stores the shopping step icons
 const SHOPPING_STEP_ICONS = [
   "search",
   "person",
@@ -21,10 +25,13 @@ const SHOPPING_STEP_ICONS = [
   "receipt_long",
 ];
 
+// String constant: stores the fallback image
 const FALLBACK_IMAGE =
   "https://lzfudmcajnsccibezqgb.supabase.co/storage/v1/object/public/image/Garments_arranged_on_dark_surface_20261008005847.jpg";
+// String constant: stores the home hero image
 const HOME_HERO_IMAGE = "/home.jpg";
 
+// Interface: defines the home page props data structure
 interface HomePageProps {
   productsPromise: Promise<ProductPage | null>;
   categoriesPromise: Promise<Category[]>;
@@ -32,6 +39,7 @@ interface HomePageProps {
   requestedPage: number;
 }
 
+// Function component: renders the home categories
 function HomeCategories({
   categoriesPromise,
 }: {
@@ -70,10 +78,8 @@ function HomeCategories({
     >
       {categories.map((category) => (
         <SwiperSlide key={category.id} className="h-auto!">
-          <div
-            data-aos="fade-up"
-            data-aos-once="false"
-            suppressHydrationWarning
+          <AosReveal
+            animation="fade-up"
             className="h-full w-full"
           >
             <Link
@@ -100,13 +106,14 @@ function HomeCategories({
                 </p>
               </div>
             </Link>
-          </div>
+          </AosReveal>
         </SwiperSlide>
       ))}
     </Swiper>
   );
 }
 
+// Function component: renders the home categories loading
 function HomeCategoriesLoading() {
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -127,6 +134,7 @@ function HomeCategoriesLoading() {
   );
 }
 
+// Function component: renders the home product showcase
 function HomeProductShowcase({
   productsPromise,
   categoriesPromise,
@@ -148,6 +156,7 @@ function HomeProductShowcase({
   );
 }
 
+// Function component: renders the home product showcase loading
 function HomeProductShowcaseLoading() {
   const { messages } = useLanguage();
   const text = messages.home.featured;
@@ -173,6 +182,7 @@ function HomeProductShowcaseLoading() {
   );
 }
 
+// Function component: renders the home page
 export default function HomePage({
   productsPromise,
   categoriesPromise,
@@ -180,7 +190,7 @@ export default function HomePage({
   requestedPage,
 }: HomePageProps) {
   const { language, messages } = useLanguage();
-  const { hero, categories, experience, cta } = messages.home;
+  const { hero, categories, experience } = messages.home;
 
   return (
     <div
@@ -291,10 +301,8 @@ export default function HomePage({
         </Suspense>
 
         <section className="bg-brand-panel py-20 text-on-brand">
-          <div
-            data-aos="fade-up"
-            data-aos-once="false"
-            suppressHydrationWarning
+          <AosReveal
+            animation="fade-up"
             className="mx-auto max-w-350 px-5 md:px-8 lg:px-12"
           >
             <div className="max-w-3xl">
@@ -332,36 +340,11 @@ export default function HomePage({
                 </article>
               ))}
             </div>
-          </div>
+          </AosReveal>
         </section>
 
-        <section className="mx-auto max-w-350 px-5 py-20 md:px-8 lg:px-12">
-          <div className="flex flex-col items-start justify-between gap-8 rounded-2xl border border-primary/10 bg-surface-low p-8 shadow-sm md:flex-row md:items-center md:p-12">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary">
-                {cta.eyebrow}
-              </span>
-              <h2 className="mt-2 max-w-2xl font-serif text-4xl font-semibold text-primary">
-                {cta.title}
-              </h2>
-              <p className="mt-3 text-on-surface-variant">{cta.description}</p>
-            </div>
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <Link
-                href="/products"
-                className="rounded-md bg-secondary px-7 py-3 text-center text-sm font-semibold text-on-secondary"
-              >
-                {cta.browseProducts}
-              </Link>
-              <Link
-                href="/account"
-                className="rounded-md border border-primary/15 px-7 py-3 text-center text-sm font-semibold text-primary hover:bg-surface-high"
-              >
-                {cta.myAccount}
-              </Link>
-            </div>
-          </div>
-        </section>
+        <DashboardSection />
+
       </main>
     </div>
   );

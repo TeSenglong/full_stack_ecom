@@ -14,15 +14,18 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+// Service class: manages admin user operations
 public class AdminUserService {
 
     private final AppUserRepository userRepository;
 
+    // Constructor: creates admin user service and initializes its data
     public AdminUserService(AppUserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
     @Transactional(readOnly = true)
+    // Getter method: returns the users
     public PageResponse<AdminUserResponse> getUsers(
             int page,
             int size,
@@ -68,11 +71,13 @@ public class AdminUserService {
     }
 
     @Transactional(readOnly = true)
+    // Getter method: returns the user
     public AdminUserResponse getUser(Long userId) {
         return AdminUserResponse.from(findUser(userId));
     }
 
     @Transactional
+    // Method: handles update role
     public AdminUserResponse updateRole(
             Long actingAdminId,
             Long userId,
@@ -98,6 +103,7 @@ public class AdminUserService {
     }
 
     @Transactional
+    // Method: handles update enabled
     public AdminUserResponse updateEnabled(
             Long actingAdminId,
             Long userId,
@@ -122,11 +128,13 @@ public class AdminUserService {
         return AdminUserResponse.from(userRepository.save(user));
     }
 
+    // Query method: finds user
     private AppUser findUser(Long userId) {
         return userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User " + userId + " was not found"));
     }
 
+    // Query method: finds locked user
     private AppUser findLockedUser(Long userId) {
         return userRepository.findLockedById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User " + userId + " was not found"));

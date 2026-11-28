@@ -13,6 +13,7 @@ import type { User } from "@/app/(auth)/auth";
 import CustomerOrderHistory from "@/components/account/CustomerOrderHistory";
 import { roleLabel } from "@/lib/auth/roles";
 
+// Array: stores the quick links
 const QUICK_LINKS = [
   {
     title: "Your orders",
@@ -34,6 +35,7 @@ const QUICK_LINKS = [
   },
 ];
 
+// Function component: renders the customer account page
 export default function CustomerAccountPage({ user }: { user: User }) {
   return (
     <div className="space-y-8">

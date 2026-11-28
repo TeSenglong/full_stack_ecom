@@ -1,3 +1,4 @@
+// Function component: renders the categories catalog loading
 export default function CategoriesCatalogLoading() {
   return (
     <section

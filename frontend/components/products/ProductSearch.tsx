@@ -6,18 +6,21 @@ import { useMemo, useState } from "react";
 import ProductCard from "@/components/products/ProductCard";
 import type { Product } from "@/types/product";
 
+// Interface: defines the product search props data structure
 interface ProductSearchProps {
   products: Product[];
   initialQuery?: string;
   loadError?: boolean;
 }
 
+// Function: gets the product category name
 function categoryName(product: Product) {
   return typeof product.category === "string"
     ? product.category
     : product.category?.name ?? "Collection";
 }
 
+// Function component: renders the product search
 export default function ProductSearch({
   products,
   initialQuery = "",

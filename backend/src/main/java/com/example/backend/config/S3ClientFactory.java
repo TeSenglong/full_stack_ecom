@@ -9,11 +9,14 @@ import software.amazon.awssdk.services.s3.S3Configuration;
 
 import java.net.URI;
 
+// Class: manages s3 client factory behavior
 final class S3ClientFactory {
 
+    // Constructor: creates s3 client factory and initializes its data
     private S3ClientFactory() {
     }
 
+    // Method: handles create
     static S3Client create(
             S3ImageStorageProperties properties,
             String storageName,
@@ -39,6 +42,7 @@ final class S3ClientFactory {
                 .build();
     }
 
+    // Method: handles require value
     private static void requireValue(String value, String environmentVariable, String storageName) {
         if (value == null || value.isBlank()) {
             throw new IllegalStateException(

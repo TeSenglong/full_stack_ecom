@@ -3,6 +3,7 @@ package com.example.backend.exception;
 import java.time.Instant;
 import java.util.Map;
 
+// Record: groups the api error data
 public record ApiError(
 		Instant timestamp,
 		int status,

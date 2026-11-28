@@ -23,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 		name = "users",
 		uniqueConstraints = @UniqueConstraint(name = "uk_users_email", columnNames = "email")
 )
+// Entity class: represents app user data in the database
 public class AppUser {
 
 	@Id
@@ -64,9 +65,11 @@ public class AppUser {
 	@Column(nullable = false)
 	private long version;
 
+	// Constructor: creates app user and initializes its data
 	protected AppUser() {
 	}
 
+	// Constructor: creates app user and initializes its data
 	public AppUser(String email, String passwordHash, String displayName) {
 		this.email = email;
 		this.passwordHash = passwordHash;
@@ -74,6 +77,7 @@ public class AppUser {
 	}
 
 	@PrePersist
+	// Method: handles on create
 	void onCreate() {
 		Instant now = Instant.now();
 		createdAt = now;
@@ -81,72 +85,89 @@ public class AppUser {
 	}
 
 	@PreUpdate
+	// Method: handles on update
 	void onUpdate() {
 		updatedAt = Instant.now();
 	}
 
+	// Getter method: returns the id
 	public Long getId() {
 		return id;
 	}
 
+	// Getter method: returns the email
 	public String getEmail() {
 		return email;
 	}
 
 	@JsonIgnore
+	// Getter method: returns the password hash
 	public String getPasswordHash() {
 		return passwordHash;
 	}
 
+	// Getter method: returns the display name
 	public String getDisplayName() {
 		return displayName;
 	}
 
+	// Getter method: returns the avatar url
 	public String getAvatarUrl() {
 		return avatarUrl;
 	}
 
+	// Setter method: updates the avatar url
 	public void setAvatarUrl(String avatarUrl) {
 		this.avatarUrl = avatarUrl;
 	}
 
 	@JsonIgnore
+	// Getter method: returns the avatar object key
 	public String getAvatarObjectKey() {
 		return avatarObjectKey;
 	}
 
+	// Setter method: updates the avatar object key
 	public void setAvatarObjectKey(String avatarObjectKey) {
 		this.avatarObjectKey = avatarObjectKey;
 	}
 
+	// Getter method: returns the role
 	public UserRole getRole() {
 		return role;
 	}
 
+	// Setter method: updates the role
 	public void setRole(UserRole role) {
 		this.role = role;
 	}
 
+	// Boolean method: checks whether enabled
 	public boolean isEnabled() {
 		return enabled;
 	}
 
+	// Setter method: updates the enabled
 	public void setEnabled(boolean enabled) {
 		this.enabled = enabled;
 	}
 
+	// Boolean method: checks whether email verified
 	public boolean isEmailVerified() {
 		return emailVerified;
 	}
 
+	// Getter method: returns the created at
 	public Instant getCreatedAt() {
 		return createdAt;
 	}
 
+	// Getter method: returns the updated at
 	public Instant getUpdatedAt() {
 		return updatedAt;
 	}
 
+	// Getter method: returns the version
 	public long getVersion() {
 		return version;
 	}

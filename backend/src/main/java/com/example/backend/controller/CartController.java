@@ -22,20 +22,24 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/cart")
+// Controller class: handles cart API requests
 public class CartController {
 
     private final CartService cartService;
 
+    // Constructor: creates cart controller and initializes its data
     public CartController(CartService cartService) {
         this.cartService = cartService;
     }
 
     @GetMapping
+    // Getter method: returns the cart
     public CartSummaryResponse getCart(@AuthenticationPrincipal Jwt jwt) {
         return cartService.getCart(getUserId(jwt));
     }
 
     @PostMapping("/items")
+    // Method: handles add item
     public ResponseEntity<CartItemResponse> addItem(
             @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody AddToCartRequest request
@@ -45,6 +49,7 @@ public class CartController {
     }
 
     @PutMapping("/items/{id}")
+    // Method: handles update item
     public CartItemResponse updateItem(
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long id,
@@ -55,6 +60,7 @@ public class CartController {
 
     @DeleteMapping("/items/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    // Method: handles remove item
     public void removeItem(
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long id
@@ -64,10 +70,12 @@ public class CartController {
 
     @DeleteMapping
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    // Method: handles clear cart
     public void clearCart(@AuthenticationPrincipal Jwt jwt) {
         cartService.clearCart(getUserId(jwt));
     }
 
+    // Method: reads the user ID from the authentication token
     private Long getUserId(Jwt jwt) {
         return Long.valueOf(jwt.getSubject());
     }

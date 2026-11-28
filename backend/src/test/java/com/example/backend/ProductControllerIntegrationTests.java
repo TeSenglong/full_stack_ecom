@@ -29,6 +29,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
+// Test class: checks product controller integration behavior
 class ProductControllerIntegrationTests {
 
 	@Autowired
@@ -44,12 +45,14 @@ class ProductControllerIntegrationTests {
 	private CategoryRepository categoryRepository;
 
 	@BeforeEach
+	// Test helper method: clean database
 	void cleanDatabase() {
 		productRepository.deleteAll();
 		categoryRepository.deleteAll();
 	}
 
 	@Test
+	// Test method: checks that product endpoints provide complete crud flow
 	void productEndpointsProvideCompleteCrudFlow() throws Exception {
 		CategoryResponse category = categoryService.create(new CategoryRequest("Books", "All books"));
 		String createBody = productJson("Java Book", "49.99", 10, category.id());
@@ -92,6 +95,7 @@ class ProductControllerIntegrationTests {
 	}
 
 	@Test
+	// Test method: checks that product price cannot have more than two decimal places
 	void productPriceCannotHaveMoreThanTwoDecimalPlaces() throws Exception {
 		CategoryResponse category = categoryService.create(new CategoryRequest("Precise Prices", null));
 
@@ -104,6 +108,7 @@ class ProductControllerIntegrationTests {
 	}
 
 	@Test
+	// Test method: checks that products are paginated and page size is bounded
 	void productsArePaginatedAndPageSizeIsBounded() throws Exception {
 		CategoryResponse category = categoryService.create(new CategoryRequest("Paged Products", null));
 
@@ -131,6 +136,7 @@ class ProductControllerIntegrationTests {
 	}
 
 	@Test
+	// Test method: checks that catalog can be filtered and sorted
 	void catalogCanBeFilteredAndSorted() throws Exception {
 		CategoryResponse books = categoryService.create(new CategoryRequest("Books", null));
 		CategoryResponse decor = categoryService.create(new CategoryRequest("Decor", null));
@@ -176,6 +182,7 @@ class ProductControllerIntegrationTests {
 				.andExpect(jsonPath("$.categories[1]").value("Decor"));
 	}
 
+	// Test helper method: product json
 	private String productJson(String name, String price, int stockQuantity, Long categoryId) {
 		return """
 				{

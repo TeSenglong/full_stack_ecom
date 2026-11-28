@@ -1,5 +1,6 @@
 import ProductSkeleton from "@/components/products/ProductSkeleton";
 
+// Function component: renders the home page skeleton
 export default function HomePageSkeleton() {
   return (
     <div className="min-h-screen space-y-10 bg-surface p-6">

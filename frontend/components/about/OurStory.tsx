@@ -1,8 +1,11 @@
 "use client";
 
+import AosReveal from "@/components/AosReveal";
+
 import Image from "next/image";
 import { useLanguage } from "@/app/provider/languageProvider";
 
+// Function component: renders the our story
 export default function OurStory() {
   const { messages } = useLanguage();
   const text = messages.about.story;
@@ -23,9 +26,7 @@ export default function OurStory() {
               </p>
             ))}
           </div>
-          <div data-aos="fade-left"
-            data-aos-once="false"
-            suppressHydrationWarning
+          <AosReveal animation="fade-left"
             className="lg:col-span-7">
             <div className="relative aspect-4/3 overflow-hidden rounded-lg bg-surface-container shadow-lg">
               <Image
@@ -37,7 +38,7 @@ export default function OurStory() {
                 className="object-cover"
               />
             </div>
-          </div>
+          </AosReveal>
         </div>
 
 

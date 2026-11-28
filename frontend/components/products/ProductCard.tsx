@@ -6,6 +6,7 @@ import ProgressiveImage from "@/components/products/ProgressiveImage";
 import en from "@/messages/en.json";
 import type { Language, Messages } from "@/lib/i18n";
 
+// Interface: defines the data that ProductCard can receive
 interface ProductCardProps {
   id?: number | string;
   image: string;
@@ -22,6 +23,7 @@ interface ProductCardProps {
   categoryLanguage?: Language;
 }
 
+// Function component: receives product props and builds the product card
 export default function ProductCard({
   id,
   image,
@@ -37,18 +39,22 @@ export default function ProductCard({
   language = "en",
   categoryLanguage = "en",
 }: ProductCardProps) {
+  // Arrow function: formats a price as dollar text with two decimal places
   const formatPrice = (value?: number | null) => {
     if (value == null || Number.isNaN(Number(value))) return "";
     return `$${Number(value).toFixed(2)}`;
   };
 
+  // Constant with a ternary operator: creates a product link when an ID exists
   const productHref = id === undefined ? undefined : `/products/${id}`;
+  // Boolean constant: checks whether the product has a valid rating to display
   const hasRating =
     rating != null &&
     Number.isFinite(rating) &&
     rating > 0 &&
     (reviewCount == null || reviewCount > 0);
 
+  // JSX constant: stores the product image element for reuse
   const productImage = (
     <ProgressiveImage
       src={image}
@@ -57,6 +63,7 @@ export default function ProductCard({
     />
   );
 
+  // Return statement: provides the JSX that displays the product card
   return (
     <article
       className="group flex w-full max-w-sm flex-col overflow-hidden rounded-lg border border-primary/15 bg-surface-lowest shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-lg"

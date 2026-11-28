@@ -1,5 +1,6 @@
 import { cn } from "cn"
 
+// Function component: renders the skeleton
 function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

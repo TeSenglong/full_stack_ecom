@@ -9,6 +9,7 @@ import java.time.Duration;
 
 @Validated
 @ConfigurationProperties(prefix = "app.security.checkout-rate-limit")
+// Record: groups the checkout rate limit properties data
 public record CheckoutRateLimitProperties(
         boolean enabled,
         @Min(1) int cacheMaxEntries,

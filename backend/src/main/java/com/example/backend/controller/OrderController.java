@@ -22,15 +22,18 @@ import org.springframework.web.bind.annotation.RequestParam;
 import java.net.URI;
 @RestController
 @RequestMapping("/orders")
+// Controller class: handles order API requests
 public class OrderController {
 
     private final OrderService orderService;
 
+    // Constructor: creates order controller and initializes its data
     public OrderController(OrderService orderService) {
         this.orderService = orderService;
     }
 
     @PostMapping("/checkout")
+    // Method: handles checkout
     public ResponseEntity<OrderResponse> checkout(
             @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody CheckoutRequest request
@@ -40,6 +43,7 @@ public class OrderController {
     }
 
     @GetMapping
+    // Getter method: returns the orders
     public PageResponse<OrderResponse> getOrders(
             @AuthenticationPrincipal Jwt jwt,
             @RequestParam(defaultValue = "0") int page,
@@ -49,6 +53,7 @@ public class OrderController {
     }
 
     @GetMapping("/admin")
+    // Getter method: returns the all orders admin
     public PageResponse<OrderResponse> getAllOrdersAdmin(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size,
@@ -59,11 +64,13 @@ public class OrderController {
     }
 
     @GetMapping("/admin/{id}")
+    // Getter method: returns the order by id admin
     public OrderResponse getOrderByIdAdmin(@PathVariable Long id) {
         return orderService.getOrderByIdAdmin(id);
     }
 
     @PatchMapping("/{id}/status")
+    // Method: handles update order status admin
     public OrderResponse updateOrderStatusAdmin(
             @PathVariable Long id,
             @Valid @RequestBody UpdateOrderStatusRequest request
@@ -72,6 +79,7 @@ public class OrderController {
     }
 
     @GetMapping("/{id}")
+    // Getter method: returns the order by id
     public OrderResponse getOrderById(
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long id
@@ -80,6 +88,7 @@ public class OrderController {
     }
 
     @GetMapping("/number/{orderNumber}")
+    // Getter method: returns the order by number
     public OrderResponse getOrderByNumber(
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable String orderNumber
@@ -87,6 +96,7 @@ public class OrderController {
         return orderService.getOrderByNumber(getUserId(jwt), orderNumber);
     }
 
+    // Method: reads the user ID from the authentication token
     private Long getUserId(Jwt jwt) {
         return Long.valueOf(jwt.getSubject());
     }

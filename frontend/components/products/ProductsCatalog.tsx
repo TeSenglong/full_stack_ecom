@@ -6,6 +6,7 @@ import { useState, useTransition, type FormEvent } from "react";
 import ProductCard from "@/components/products/ProductCard";
 import type { ProductPage } from "@/types/product";
 
+// Interface: defines the products catalog props data structure
 interface ProductsCatalogProps {
   productPage: ProductPage;
   categoryOptions?: string[];
@@ -15,6 +16,7 @@ interface ProductsCatalogProps {
   loadError?: boolean;
 }
 
+// Interface: defines the catalog url updates data structure
 interface CatalogUrlUpdates {
   q?: string | null;
   category?: string | null;
@@ -22,12 +24,14 @@ interface CatalogUrlUpdates {
   page?: number | null;
 }
 
+// Function: gets the product category name
 function categoryName(product: ProductPage["content"][number]) {
   return typeof product.category === "string"
     ? product.category
     : product.category?.name ?? "Collection";
 }
 
+// Function component: renders the products catalog
 export default function ProductsCatalog({
   productPage,
   categoryOptions = [],
@@ -49,6 +53,7 @@ export default function ProductsCatalog({
     initialCategory !== "all" ||
     initialSort !== "featured";
 
+  // Function: builds a filtered catalog URL
   function catalogHref(updates: CatalogUrlUpdates = {}) {
     const values = {
       q: initialSearch,
@@ -74,15 +79,18 @@ export default function ProductsCatalog({
     return query ? `/products?${query}` : "/products";
   }
 
+  // Function: navigates to a catalog page
   function navigateTo(href: string) {
     startTransition(() => router.push(href));
   }
 
+  // Function: submits the product search
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     navigateTo(catalogHref({ q: search, page: 1 }));
   }
 
+  // Function: resets the product filters
   function clearFilters() {
     setSearch("");
     navigateTo("/products");

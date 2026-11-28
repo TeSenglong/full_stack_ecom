@@ -17,11 +17,13 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 @RestControllerAdvice
+// Class: manages global exception handler behavior
 public class GlobalExceptionHandler {
 
 	// 404 Not Found Thrown when an entity (e.g., product, category, user) does not
 	// exist.
 	@ExceptionHandler(ResourceNotFoundException.class)
+	// Method: handles handle not found
 	public ResponseEntity<ApiError> handleNotFound(
 			ResourceNotFoundException exception,
 			HttpServletRequest request) {
@@ -31,6 +33,7 @@ public class GlobalExceptionHandler {
 	// 400 Bad Request Thrown for general client errors or invalid business logic
 	// requests.
 	@ExceptionHandler(BadRequestException.class)
+	// Method: handles handle bad request
 	public ResponseEntity<ApiError> handleBadRequest(
 			BadRequestException exception,
 			HttpServletRequest request) {
@@ -40,6 +43,7 @@ public class GlobalExceptionHandler {
 	// 401 Unauthorized Spring Security exception; masks internal details and
 	// returns "Invalid credentials".
 	@ExceptionHandler(AuthenticationException.class)
+	// Method: handles handle authentication
 	public ResponseEntity<ApiError> handleAuthentication(
 			AuthenticationException exception,
 			HttpServletRequest request) {
@@ -50,6 +54,7 @@ public class GlobalExceptionHandler {
 	// Crucially adds the HTTP header Retry-After: <seconds> indicating when the
 	// client may retry.
 	@ExceptionHandler(RateLimitExceededException.class)
+	// Method: handles handle rate limit
 	public ResponseEntity<ApiError> handleRateLimit(
 			RateLimitExceededException exception,
 			HttpServletRequest request) {
@@ -73,6 +78,7 @@ public class GlobalExceptionHandler {
 	// Extracts field names and error messages into validationErrors map (e.g.
 	// {"price": "must be greater than 0"}).
 	@ExceptionHandler(MethodArgumentNotValidException.class)
+	// Method: handles handle validation
 	public ResponseEntity<ApiError> handleValidation(
 			MethodArgumentNotValidException exception,
 			HttpServletRequest request) {
@@ -85,6 +91,7 @@ public class GlobalExceptionHandler {
 	// 409 Conflict Thrown by Spring Data/Hibernate when a database constraint fails
 	// (e.g., duplicate unique email/SKU, foreign key violation).
 	@ExceptionHandler(DataIntegrityViolationException.class)
+	// Method: handles handle conflict
 	public ResponseEntity<ApiError> handleConflict(
 			DataIntegrityViolationException exception,
 			HttpServletRequest request) {
@@ -98,6 +105,7 @@ public class GlobalExceptionHandler {
 	// 409 Conflict Thrown when concurrent updates collide
 	// (e.g., two users modifying the same entity version at the same time).
 	@ExceptionHandler(OptimisticLockingFailureException.class)
+	// Method: handles handle optimistic lock
 	public ResponseEntity<ApiError> handleOptimisticLock(
 			OptimisticLockingFailureException exception,
 			HttpServletRequest request) {
@@ -111,6 +119,7 @@ public class GlobalExceptionHandler {
 	// 503 Service Unavailable Custom exception indicating cloud storage
 	// (e.g., Supabase S3) is unreachable.
 	@ExceptionHandler(StorageUnavailableException.class)
+	// Method: handles handle storage unavailable
 	public ResponseEntity<ApiError> handleStorageUnavailable(
 			StorageUnavailableException exception,
 			HttpServletRequest request) {
@@ -120,6 +129,7 @@ public class GlobalExceptionHandler {
 	// 502 Bad Gateway Custom exception indicating an error occurred during an S3
 	// storage operation (e.g., upload/delete failure).
 	@ExceptionHandler(StorageOperationException.class)
+	// Method: handles handle storage operation
 	public ResponseEntity<ApiError> handleStorageOperation(
 			StorageOperationException exception,
 			HttpServletRequest request) {
@@ -129,6 +139,7 @@ public class GlobalExceptionHandler {
 	// 413 Content Too Large Triggered when a multipart file upload exceeds Spring
 	// Boot's configured upload size limits.
 	@ExceptionHandler(MaxUploadSizeExceededException.class)
+	// Method: handles handle maximum upload size
 	public ResponseEntity<ApiError> handleMaximumUploadSize(
 			MaxUploadSizeExceededException exception,
 			HttpServletRequest request) {
@@ -139,6 +150,7 @@ public class GlobalExceptionHandler {
 				null);
 	}
 
+	// Method: handles build error
 	private ResponseEntity<ApiError> buildError(
 			HttpStatus status,
 			String message,

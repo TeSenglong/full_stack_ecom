@@ -1,5 +1,7 @@
 "use client";
 
+import AosReveal from "@/components/AosReveal";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
@@ -11,12 +13,14 @@ import ProductSkeleton from "@/components/products/ProductSkeleton";
 import type { Category, ProductPage } from "@/types/product";
 import { useLanguage } from "@/app/provider/languageProvider";
 
+// Interface: defines the product showcase props data structure
 interface ProductShowcaseProps {
   productPage: ProductPage | null;
   categories: Category[];
   selectedCategory: string;
 }
 
+// Function component: renders the product showcase
 export default function ProductShowcase({
   productPage,
   categories,
@@ -145,10 +149,8 @@ export default function ProductShowcase({
 
             return (
               <SwiperSlide key={product.id} className="flex h-auto justify-center">
-                <div
-                  data-aos="fade-up"
-                  data-aos-once="false"
-                  suppressHydrationWarning
+                <AosReveal
+                  animation="fade-up"
                   className="flex h-full w-full justify-center"
                 >
                   <ProductCard
@@ -166,7 +168,7 @@ export default function ProductShowcase({
                     labels={messages.productCard}
                     language={language}
                   />
-                </div>
+                </AosReveal>
               </SwiperSlide>
             );
           })}

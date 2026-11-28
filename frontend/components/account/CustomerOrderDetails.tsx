@@ -17,11 +17,13 @@ import ProgressiveImage from "@/components/products/ProgressiveImage";
 import { getCustomerOrder } from "@/lib/api/orders";
 import type { Order } from "@/types/order";
 
+// Number formatter: displays amounts in US dollars
 const currency = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
 });
 
+// Date formatter: formats dates for display
 const dateTime = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
   month: "long",
@@ -30,12 +32,15 @@ const dateTime = new Intl.DateTimeFormat("en-US", {
   minute: "2-digit",
 });
 
+// Array: stores the order steps
 const ORDER_STEPS = ["PENDING", "CONFIRMED", "SHIPPED", "DELIVERED"];
 
+// Function: formats an order status for display
 function statusLabel(status: string) {
   return status.charAt(0) + status.slice(1).toLowerCase();
 }
 
+// Function component: renders the customer order details
 export default function CustomerOrderDetails({ orderId }: { orderId: number }) {
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);

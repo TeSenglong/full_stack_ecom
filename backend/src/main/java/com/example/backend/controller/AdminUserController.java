@@ -19,15 +19,18 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/admin/users")
+// Controller class: handles admin user API requests
 public class AdminUserController {
 
     private final AdminUserService adminUserService;
 
+    // Constructor: creates admin user controller and initializes its data
     public AdminUserController(AdminUserService adminUserService) {
         this.adminUserService = adminUserService;
     }
 
     @GetMapping
+    // Getter method: returns the users
     public PageResponse<AdminUserResponse> getUsers(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size,
@@ -39,11 +42,13 @@ public class AdminUserController {
     }
 
     @GetMapping("/{id}")
+    // Getter method: returns the user
     public AdminUserResponse getUser(@PathVariable Long id) {
         return adminUserService.getUser(id);
     }
 
     @PatchMapping("/{id}/role")
+    // Method: handles update role
     public AdminUserResponse updateRole(
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long id,
@@ -57,6 +62,7 @@ public class AdminUserController {
     }
 
     @PatchMapping("/{id}/enabled")
+    // Method: handles update enabled
     public AdminUserResponse updateEnabled(
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long id,
@@ -69,6 +75,7 @@ public class AdminUserController {
         );
     }
 
+    // Method: reads the user ID from the authentication token
     private Long getUserId(Jwt jwt) {
         return Long.valueOf(jwt.getSubject());
     }

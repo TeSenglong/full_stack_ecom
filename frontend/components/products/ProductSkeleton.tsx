@@ -1,3 +1,4 @@
+// Function component: renders the product skeleton
 export default function ProductSkeleton() {
   return (
     <div className="animate-pulse rounded-lg border border-outline/20 bg-surface-container p-3 sm:p-4">

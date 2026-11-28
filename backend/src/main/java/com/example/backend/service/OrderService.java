@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Service
+// Service class: manages order operations
 public class OrderService {
 
     private final OrderRepository orderRepository;
@@ -34,6 +35,7 @@ public class OrderService {
     private final AppUserRepository userRepository;
     private final CheckoutRateLimiter checkoutRateLimiter;
 
+    // Constructor: creates order service and initializes its data
     public OrderService(
             OrderRepository orderRepository,
             CartItemRepository cartItemRepository,
@@ -49,6 +51,7 @@ public class OrderService {
     }
 
     @Transactional
+    // Method: handles checkout
     public OrderResponse checkout(Long userId, CheckoutRequest request) {
         checkoutRateLimiter.check(userId);
 
@@ -112,6 +115,7 @@ public class OrderService {
     }
 
     @Transactional(readOnly = true)
+    // Getter method: returns the user orders
     public PageResponse<OrderResponse> getUserOrders(Long userId, int page, int size) {
         return PageResponse.from(
                 orderRepository.findByUserId(
@@ -127,6 +131,7 @@ public class OrderService {
     }
 
     @Transactional(readOnly = true)
+    // Getter method: returns the order by id
     public OrderResponse getOrderById(Long userId, Long orderId) {
         return orderRepository.findByIdAndUserId(orderId, userId)
                 .map(OrderResponse::from)
@@ -134,6 +139,7 @@ public class OrderService {
     }
 
     @Transactional(readOnly = true)
+    // Getter method: returns the order by number
     public OrderResponse getOrderByNumber(Long userId, String orderNumber) {
         return orderRepository.findByOrderNumberAndUserId(orderNumber, userId)
                 .map(OrderResponse::from)
@@ -141,11 +147,13 @@ public class OrderService {
     }
 
     @Transactional(readOnly = true)
+    // Getter method: returns the all orders
     public PageResponse<OrderResponse> getAllOrders(int page, int size) {
         return getAllOrders(page, size, null, null);
     }
 
     @Transactional(readOnly = true)
+    // Getter method: returns the all orders
     public PageResponse<OrderResponse> getAllOrders(
             int page,
             int size,
@@ -184,6 +192,7 @@ public class OrderService {
     }
 
     @Transactional(readOnly = true)
+    // Getter method: returns the order by id admin
     public OrderResponse getOrderByIdAdmin(Long orderId) {
         return orderRepository.findAdminOrderById(orderId)
                 .map(OrderResponse::from)
@@ -191,6 +200,7 @@ public class OrderService {
     }
 
     @Transactional
+    // Method: handles update order status
     public OrderResponse updateOrderStatus(Long orderId, OrderStatus status) {
         Order order = orderRepository.findLockedById(orderId)
                 .orElseThrow(() -> new ResourceNotFoundException("Order not found with id: " + orderId));
@@ -214,6 +224,7 @@ public class OrderService {
         return OrderResponse.from(orderRepository.save(order));
     }
 
+    // Method: handles validate status transition
     private void validateStatusTransition(OrderStatus current, OrderStatus next) {
         boolean allowed = switch (current) {
             case PENDING -> next == OrderStatus.CONFIRMED || next == OrderStatus.CANCELLED;
@@ -229,6 +240,7 @@ public class OrderService {
         }
     }
 
+    // Method: handles restore order stock
     private void restoreOrderStock(Order order) {
         for (OrderItem item : order.getItems()) {
             int updatedRows = productRepository.restoreStock(
@@ -244,6 +256,7 @@ public class OrderService {
         }
     }
 
+    // Method: handles deduct order stock
     private void deductOrderStock(Order order) {
         for (OrderItem item : order.getItems()) {
             int updatedRows = productRepository.deductStock(
@@ -259,6 +272,7 @@ public class OrderService {
         }
     }
 
+    // Method: handles validate cart limits
     private void validateCartLimits(List<CartItem> cartItems) {
         if (cartItems.size() > ShoppingLimits.MAX_DISTINCT_CART_ITEMS) {
             throw new BadRequestException(
@@ -289,6 +303,7 @@ public class OrderService {
         }
     }
 
+    // Method: handles generate unique order number
     private String generateUniqueOrderNumber() {
         String orderNumber;
         do {

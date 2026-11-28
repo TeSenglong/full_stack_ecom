@@ -3,6 +3,7 @@ package com.example.backend.dto.order;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+// Record: groups the checkout request data
 public record CheckoutRequest(
         @NotBlank(message = "Recipient name is required")
         @Size(max = 120, message = "Recipient name must not exceed 120 characters")

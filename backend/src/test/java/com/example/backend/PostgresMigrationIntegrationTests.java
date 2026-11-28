@@ -12,12 +12,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 @SpringBootTest
 @ActiveProfiles("postgres-test")
 @Testcontainers(disabledWithoutDocker = true)
+// Test class: checks postgres migration integration behavior
 class PostgresMigrationIntegrationTests {
 
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
     @Test
+    // Test method: checks that flyway creates and hibernate validates the postgres schema
     void flywayCreatesAndHibernateValidatesThePostgresSchema() {
         Integer applicationTableCount = jdbcTemplate.queryForObject(
                 """

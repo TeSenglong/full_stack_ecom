@@ -14,6 +14,7 @@ import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
 @Component
+// Class: manages auth rate limiter behavior
 public class AuthRateLimiter {
 
     private static final long NANOS_PER_SECOND = TimeUnit.SECONDS.toNanos(1);
@@ -24,6 +25,7 @@ public class AuthRateLimiter {
     private final Bucket globalLoginBucket;
     private final Bucket globalRegistrationBucket;
 
+    // Constructor: creates auth rate limiter and initializes its data
     public AuthRateLimiter(AuthRateLimitProperties properties) {
         this.properties = properties;
 
@@ -40,6 +42,7 @@ public class AuthRateLimiter {
         );
     }
 
+    // Method: handles check login
     public void checkLogin(String email) {
         if (!properties.enabled()) {
             return;
@@ -55,6 +58,7 @@ public class AuthRateLimiter {
         consume(globalLoginBucket, "Too many login attempts. Try again later.");
     }
 
+    // Method: handles check registration
     public void checkRegistration(String email) {
         if (!properties.enabled()) {
             return;
@@ -70,6 +74,7 @@ public class AuthRateLimiter {
         consume(globalRegistrationBucket, "Too many registration attempts. Try again later.");
     }
 
+    // Method: handles consume
     private void consume(Bucket bucket, String message) {
         ConsumptionProbe probe = bucket.tryConsumeAndReturnRemaining(1);
 
@@ -81,6 +86,7 @@ public class AuthRateLimiter {
         }
     }
 
+    // Method: handles new bucket
     private Bucket newBucket(long capacity, Duration period) {
         Bandwidth limit = Bandwidth.builder()
                 .capacity(capacity)
@@ -92,6 +98,7 @@ public class AuthRateLimiter {
                 .build();
     }
 
+    // Method: handles new cache
     private Cache<String, Bucket> newCache(long maximumSize, Duration expiry) {
         return Caffeine.newBuilder()
                 .maximumSize(maximumSize)
@@ -99,6 +106,7 @@ public class AuthRateLimiter {
                 .build();
     }
 
+    // Method: handles longest period
     private Duration longestPeriod(AuthRateLimitProperties settings) {
         Duration loginPeriod = settings.login().period();
         Duration registrationPeriod = settings.registration().period();
@@ -107,10 +115,12 @@ public class AuthRateLimiter {
                 : registrationPeriod;
     }
 
+    // Method: handles normalize
     private String normalize(String email) {
         return email.trim().toLowerCase(Locale.ROOT);
     }
 
+    // Method: handles retry after seconds
     private long retryAfterSeconds(long nanos) {
         long seconds = TimeUnit.NANOSECONDS.toSeconds(nanos);
         if (nanos % NANOS_PER_SECOND != 0) {

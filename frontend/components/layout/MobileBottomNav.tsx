@@ -7,6 +7,7 @@ import { useScrollVisibility } from "@/hooks/useScrollVisibility";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/app/provider/languageProvider";
 
+// Interface: defines the mobile nav item data structure
 interface MobileNavItem {
   label: string;
   href: string;
@@ -14,6 +15,7 @@ interface MobileNavItem {
   active: (pathname: string) => boolean;
 }
 
+// Function component: renders the mobile bottom nav
 export default function MobileBottomNav() {
   const pathname = usePathname();
   const { isHidden } = useScrollVisibility();

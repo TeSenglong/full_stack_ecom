@@ -39,6 +39,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SpringBootTest(properties = "spring.jpa.properties.hibernate.generate_statistics=true")
 @ActiveProfiles("test")
+// Test class: checks order service integration behavior
 class OrderServiceIntegrationTests {
 
     @Autowired
@@ -66,6 +67,7 @@ class OrderServiceIntegrationTests {
     private EntityManagerFactory entityManagerFactory;
 
     @BeforeEach
+    // Test helper method: clean database
     void cleanDatabase() {
         orderItemRepository.deleteAll();
         orderRepository.deleteAll();
@@ -76,11 +78,13 @@ class OrderServiceIntegrationTests {
     }
 
     @AfterEach
+    // Test helper method: clean database after test
     void cleanDatabaseAfterTest() {
         cleanDatabase();
     }
 
     @Test
+    // Test method: checks that checkout creates pending order without deducting stock and clears cart
     void checkoutCreatesPendingOrderWithoutDeductingStockAndClearsCart() {
         AppUser user = createUser("buyer@example.com");
         Product product = createProduct(5);
@@ -97,6 +101,7 @@ class OrderServiceIntegrationTests {
     }
 
     @Test
+    // Test method: checks that checkout rolls back when stock is insufficient
     void checkoutRollsBackWhenStockIsInsufficient() {
         AppUser user = createUser("second-buyer@example.com");
         Product product = createProduct(1);
@@ -113,6 +118,7 @@ class OrderServiceIntegrationTests {
     }
 
     @Test
+    // Test method: checks that simultaneous checkout requests create only one order
     void simultaneousCheckoutRequestsCreateOnlyOneOrder() throws Exception {
         AppUser user = createUser("concurrent-buyer@example.com");
         Product product = createProduct(5);
@@ -145,6 +151,7 @@ class OrderServiceIntegrationTests {
     }
 
     @Test
+    // Test method: checks that order status follows allowed transitions
     void orderStatusFollowsAllowedTransitions() {
         AppUser user = createUser("status-buyer@example.com");
         Product product = createProduct(5);
@@ -166,6 +173,7 @@ class OrderServiceIntegrationTests {
     }
 
     @Test
+    // Test method: checks that cancelling pending order does not change stock
     void cancellingPendingOrderDoesNotChangeStock() {
         AppUser user = createUser("cancellation-buyer@example.com");
         Product product = createProduct(5);
@@ -182,6 +190,7 @@ class OrderServiceIntegrationTests {
     }
 
     @Test
+    // Test method: checks that cancelling confirmed order restores stock only once
     void cancellingConfirmedOrderRestoresStockOnlyOnce() {
         AppUser user = createUser("confirmed-cancellation-buyer@example.com");
         Product product = createProduct(5);
@@ -199,6 +208,7 @@ class OrderServiceIntegrationTests {
     }
 
     @Test
+    // Test method: checks that confirmation rechecks stock and leaves order pending when unavailable
     void confirmationRechecksStockAndLeavesOrderPendingWhenUnavailable() {
         Product product = createProduct(5);
         AppUser firstUser = createUser("first-confirmation-buyer@example.com");
@@ -223,6 +233,7 @@ class OrderServiceIntegrationTests {
     }
 
     @Test
+    // Test method: checks that checkout rejects excessive quantity
     void checkoutRejectsExcessiveQuantity() {
         AppUser user = createUser("quantity-limit-buyer@example.com");
         Product product = createProduct(20);
@@ -238,6 +249,7 @@ class OrderServiceIntegrationTests {
     }
 
     @Test
+    // Test method: checks that customer and admin order lists are paginated
     void customerAndAdminOrderListsArePaginated() {
         AppUser user = createUser("paged-orders@example.com");
         Product product = createProduct(10);
@@ -263,6 +275,7 @@ class OrderServiceIntegrationTests {
     }
 
     @Test
+    // Test method: checks that admin order page loads relationships with abounded number of queries
     void adminOrderPageLoadsRelationshipsWithABoundedNumberOfQueries() {
         Product product = createProduct(20);
 
@@ -283,6 +296,7 @@ class OrderServiceIntegrationTests {
         assertThat(statistics.getPrepareStatementCount()).isLessThanOrEqualTo(5);
     }
 
+    // Test helper method: checkout after signal
     private Object checkoutAfterSignal(CountDownLatch start, Long userId) throws InterruptedException {
         start.await();
         try {
@@ -292,10 +306,12 @@ class OrderServiceIntegrationTests {
         }
     }
 
+    // Test helper method: create user
     private AppUser createUser(String email) {
         return userRepository.save(new AppUser(email, "unused-password-hash", "Checkout User"));
     }
 
+    // Test helper method: create product
     private Product createProduct(int stockQuantity) {
         Category category = categoryRepository.save(new Category("Checkout Products", null));
 
@@ -308,6 +324,7 @@ class OrderServiceIntegrationTests {
         return productRepository.save(product);
     }
 
+    // Test helper method: checkout request
     private CheckoutRequest checkoutRequest() {
         return new CheckoutRequest(
                 "Checkout User",

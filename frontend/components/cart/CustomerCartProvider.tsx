@@ -22,6 +22,7 @@ import {
 } from "@/lib/api/cart";
 import { EMPTY_CART, type CartItem, type CartSummary } from "@/types/cart";
 
+// Interface: defines the quantity sync data structure
 interface QuantitySync {
   confirmed: number;
   desired: number;
@@ -31,6 +32,7 @@ interface QuantitySync {
   promise: Promise<void> | null;
 }
 
+// Function: calculates cart totals
 function summarize(items: CartItem[]): CartSummary {
   const totalItems = items.reduce((total, item) => total + item.quantity, 0);
   const totalPrice = items.reduce((total, item) => total + item.subtotal, 0);
@@ -42,6 +44,7 @@ function summarize(items: CartItem[]): CartSummary {
   };
 }
 
+// Function: updates an item quantity and recalculates totals
 function withItemQuantity(
   cart: CartSummary,
   cartItemId: number,
@@ -60,6 +63,7 @@ function withItemQuantity(
   );
 }
 
+// Interface: defines the customer cart context value data structure
 interface CustomerCartContextValue {
   cart: CartSummary;
   loading: boolean;
@@ -71,8 +75,10 @@ interface CustomerCartContextValue {
   clearCart: () => Promise<void>;
 }
 
+// React context: shares customer cart data with child components
 const CustomerCartContext = createContext<CustomerCartContextValue | null>(null);
 
+// Function component: renders the customer cart provider
 export function CustomerCartProvider({ children }: { children: ReactNode }) {
   const { user, loading: authLoading } = useAuth();
   const [cart, setCart] = useState<CartSummary>(EMPTY_CART);
@@ -81,11 +87,13 @@ export function CustomerCartProvider({ children }: { children: ReactNode }) {
   const cartRef = useRef<CartSummary>(EMPTY_CART);
   const quantitySyncs = useRef(new Map<number, QuantitySync>());
 
+  // useCallback hook: keeps a reusable function to updates cart state and its reference
   const replaceCart = useCallback((nextCart: CartSummary) => {
     cartRef.current = nextCart;
     setCart(nextCart);
   }, []);
 
+  // useCallback hook: keeps a reusable function to reloads the cart
   const refreshCart = useCallback(async () => {
     try {
       const nextCart = await getCart();
@@ -129,6 +137,7 @@ export function CustomerCartProvider({ children }: { children: ReactNode }) {
     };
   }, [authLoading, replaceCart, user]);
 
+  // useCallback hook: keeps a reusable function to adds an item to the cart
   const addItem = useCallback(
     async (productId: number, quantity = 1) => {
       const createdItem = await addCartItem(productId, quantity);
@@ -140,6 +149,7 @@ export function CustomerCartProvider({ children }: { children: ReactNode }) {
     [replaceCart],
   );
 
+  // useCallback hook: keeps a reusable function to synchronizes quantity changes with the server
   const syncOptimisticQuantity = useCallback(
     async (cartItemId: number) => {
       const sync = quantitySyncs.current.get(cartItemId);
@@ -197,6 +207,7 @@ export function CustomerCartProvider({ children }: { children: ReactNode }) {
     [replaceCart],
   );
 
+  // useCallback hook: keeps a reusable function to updates quantity before server confirmation
   const updateItemOptimistically = useCallback(
     (cartItemId: number, quantity: number) => {
       const currentItem = cartRef.current.items.find(
@@ -242,6 +253,7 @@ export function CustomerCartProvider({ children }: { children: ReactNode }) {
     [replaceCart, syncOptimisticQuantity],
   );
 
+  // useCallback hook: keeps a reusable function to waits for quantity updates to finish
   const settleQuantitySync = useCallback(async (cartItemId: number) => {
     const sync = quantitySyncs.current.get(cartItemId);
 
@@ -261,6 +273,7 @@ export function CustomerCartProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  // useCallback hook: keeps a reusable function to removes a cart item
   const removeItem = useCallback(
     async (cartItemId: number) => {
       await settleQuantitySync(cartItemId);
@@ -274,6 +287,7 @@ export function CustomerCartProvider({ children }: { children: ReactNode }) {
     [replaceCart, settleQuantitySync],
   );
 
+  // useCallback hook: keeps a reusable function to clears the cart
   const clearCart = useCallback(async () => {
     for (const sync of quantitySyncs.current.values()) {
       if (sync.timer) {
@@ -317,6 +331,7 @@ export function CustomerCartProvider({ children }: { children: ReactNode }) {
   );
 }
 
+// Custom hook: reads the customer cart context
 export function useCustomerCart() {
   const context = useContext(CustomerCartContext);
 

@@ -4,6 +4,7 @@ import * as React from "react"
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import { cn } from "cn"
 
+// Type alias: describes the allowed drawer context props values
 type DrawerContextProps = {
   hasSnapPoints: boolean
   modal: DrawerPrimitive.Root.Props["modal"]
@@ -11,8 +12,10 @@ type DrawerContextProps = {
   swipeDirection: NonNullable<DrawerPrimitive.Root.Props["swipeDirection"]>
 }
 
+// React context: shares drawer data with child components
 const DrawerContext = React.createContext<DrawerContextProps | null>(null)
 
+// Custom hook: reads the drawer context
 function useDrawer() {
   const context = React.useContext(DrawerContext)
 
@@ -23,6 +26,7 @@ function useDrawer() {
   return context
 }
 
+// Function component: renders the drawer
 function Drawer({
   modal = true,
   showSwipeHandle = false,
@@ -51,18 +55,22 @@ function Drawer({
   )
 }
 
+// Function component: renders the drawer trigger
 function DrawerTrigger({ ...props }: DrawerPrimitive.Trigger.Props) {
   return <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />
 }
 
+// Function component: renders the drawer portal
 function DrawerPortal({ ...props }: DrawerPrimitive.Portal.Props) {
   return <DrawerPrimitive.Portal data-slot="drawer-portal" {...props} />
 }
 
+// Function component: renders the drawer close
 function DrawerClose({ ...props }: DrawerPrimitive.Close.Props) {
   return <DrawerPrimitive.Close data-slot="drawer-close" {...props} />
 }
 
+// Function component: renders the drawer overlay
 function DrawerOverlay({
   className,
   ...props
@@ -79,6 +87,7 @@ function DrawerOverlay({
   )
 }
 
+// Function component: renders the drawer swipe handle
 function DrawerSwipeHandle({
   className,
   ...props
@@ -96,6 +105,7 @@ function DrawerSwipeHandle({
   )
 }
 
+// Function component: renders the drawer content
 function DrawerContent({
   className,
   children,
@@ -163,6 +173,7 @@ function DrawerContent({
   )
 }
 
+// Function component: renders the drawer header
 function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -176,6 +187,7 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// Function component: renders the drawer footer
 function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -186,6 +198,7 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// Function component: renders the drawer title
 function DrawerTitle({ className, ...props }: DrawerPrimitive.Title.Props) {
   return (
     <DrawerPrimitive.Title
@@ -199,6 +212,7 @@ function DrawerTitle({ className, ...props }: DrawerPrimitive.Title.Props) {
   )
 }
 
+// Function component: renders the drawer description
 function DrawerDescription({
   className,
   ...props

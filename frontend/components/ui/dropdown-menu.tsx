@@ -5,18 +5,22 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { cn } from "cn"
 import { ChevronRightIcon, CheckIcon } from "lucide-react"
 
+// Function component: renders the dropdown menu
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
   return <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />
 }
 
+// Function component: renders the dropdown menu portal
 function DropdownMenuPortal({ ...props }: MenuPrimitive.Portal.Props) {
   return <MenuPrimitive.Portal data-slot="dropdown-menu-portal" {...props} />
 }
 
+// Function component: renders the dropdown menu trigger
 function DropdownMenuTrigger({ ...props }: MenuPrimitive.Trigger.Props) {
   return <MenuPrimitive.Trigger data-slot="dropdown-menu-trigger" {...props} />
 }
 
+// Function component: renders the dropdown menu content
 function DropdownMenuContent({
   align = "start",
   alignOffset = 0,
@@ -48,10 +52,12 @@ function DropdownMenuContent({
   )
 }
 
+// Function component: renders the dropdown menu group
 function DropdownMenuGroup({ ...props }: MenuPrimitive.Group.Props) {
   return <MenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />
 }
 
+// Function component: renders the dropdown menu label
 function DropdownMenuLabel({
   className,
   inset,
@@ -72,6 +78,7 @@ function DropdownMenuLabel({
   )
 }
 
+// Function component: renders the dropdown menu item
 function DropdownMenuItem({
   className,
   inset,
@@ -95,10 +102,12 @@ function DropdownMenuItem({
   )
 }
 
+// Function component: renders the dropdown menu sub
 function DropdownMenuSub({ ...props }: MenuPrimitive.SubmenuRoot.Props) {
   return <MenuPrimitive.SubmenuRoot data-slot="dropdown-menu-sub" {...props} />
 }
 
+// Function component: renders the dropdown menu sub trigger
 function DropdownMenuSubTrigger({
   className,
   inset,
@@ -123,6 +132,7 @@ function DropdownMenuSubTrigger({
   )
 }
 
+// Function component: renders the dropdown menu sub content
 function DropdownMenuSubContent({
   align = "start",
   alignOffset = -3,
@@ -144,6 +154,7 @@ function DropdownMenuSubContent({
   )
 }
 
+// Function component: renders the dropdown menu checkbox item
 function DropdownMenuCheckboxItem({
   className,
   children,
@@ -178,6 +189,7 @@ function DropdownMenuCheckboxItem({
   )
 }
 
+// Function component: renders the dropdown menu radio group
 function DropdownMenuRadioGroup({ ...props }: MenuPrimitive.RadioGroup.Props) {
   return (
     <MenuPrimitive.RadioGroup
@@ -187,6 +199,7 @@ function DropdownMenuRadioGroup({ ...props }: MenuPrimitive.RadioGroup.Props) {
   )
 }
 
+// Function component: renders the dropdown menu radio item
 function DropdownMenuRadioItem({
   className,
   children,
@@ -219,6 +232,7 @@ function DropdownMenuRadioItem({
   )
 }
 
+// Function component: renders the dropdown menu separator
 function DropdownMenuSeparator({
   className,
   ...props
@@ -232,6 +246,7 @@ function DropdownMenuSeparator({
   )
 }
 
+// Function component: renders the dropdown menu shortcut
 function DropdownMenuShortcut({
   className,
   ...props

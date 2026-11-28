@@ -9,10 +9,14 @@ import { useCustomerCart } from "@/components/cart/CustomerCartProvider";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
 
+// Arrow function: provides a no-op subscription for hydration detection
 const subscribeToHydration = () => () => {};
+// Arrow function: returns true for client hydration detection
 const getClientHydrationSnapshot = () => true;
+// Arrow function: returns false for server hydration detection
 const getServerHydrationSnapshot = () => false;
 
+// Interface: defines the customer add to cart button props data structure
 interface CustomerAddToCartButtonProps {
   productId: number | string;
   quantity?: number;
@@ -25,6 +29,7 @@ interface CustomerAddToCartButtonProps {
   mobileIconOnly?: boolean;
 }
 
+// Function component: renders the customer add to cart button
 export function CustomerAddToCartButton({
   productId,
   quantity = 1,
@@ -58,12 +63,14 @@ export function CustomerAddToCartButton({
     ? cart.items.find((item) => item.productId === numericProductId)
     : undefined;
 
+  // Function: opens the login page
   function redirectToLogin() {
     router.push(
       `/login?next=${encodeURIComponent(pathname || "/products")}`,
     );
   }
 
+  // Function: handles an error message
   function handleError(error: unknown, fallback: string) {
     if (error instanceof Error && error.name === "AuthenticationError") {
       toast.error("Your session expired. Please sign in again.");
@@ -74,6 +81,7 @@ export function CustomerAddToCartButton({
     toast.error(error instanceof Error ? error.message : fallback);
   }
 
+  // Function: adds the product to the cart
   async function handleAdd(event: MouseEvent<HTMLButtonElement>) {
     event.stopPropagation();
 
@@ -94,6 +102,7 @@ export function CustomerAddToCartButton({
     }
   }
 
+  // Function: removes this product from the cart
   async function removeCurrentItem() {
     if (!cartItem) {
       return;
@@ -111,6 +120,7 @@ export function CustomerAddToCartButton({
     }
   }
 
+  // Function: updates the product quantity
   function changeCartQuantity(nextQuantity: number) {
     if (!cartItem) {
       return;

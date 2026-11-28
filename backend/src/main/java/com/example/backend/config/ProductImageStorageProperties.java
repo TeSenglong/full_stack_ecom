@@ -4,6 +4,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.util.unit.DataSize;
 
 @ConfigurationProperties(prefix = "app.storage.product-image")
+// Record: groups the product image storage properties data
 public record ProductImageStorageProperties(
         boolean enabled,
         String endpoint,

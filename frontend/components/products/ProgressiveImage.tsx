@@ -3,12 +3,14 @@
 /* eslint-disable @next/next/no-img-element */
 import { useCallback, useState } from "react";
 
+// Interface: defines the progressive image props data structure
 interface ProgressiveImageProps {
   src: string;
   alt: string;
   className?: string;
 }
 
+// Function component: renders the progressive image
 export default function ProgressiveImage({
   src,
   alt,
@@ -18,6 +20,7 @@ export default function ProgressiveImage({
 
   const isLoaded = loadedSrc === src;
 
+  // useCallback hook: keeps a reusable function to tracks the image element and its loading state
   const handleImageRef = useCallback(
     (image: HTMLImageElement | null) => {
       // Handle images loaded from cache before onLoad is attached.

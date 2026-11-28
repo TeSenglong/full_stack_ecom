@@ -16,11 +16,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/auth")
+// Controller class: handles auth API requests
 public class AuthController {
 
     private final AuthService authService;
     private final AuthRateLimiter authRateLimiter;
 
+    // Constructor: creates auth controller and initializes its data
     public AuthController(
             AuthService authService,
             AuthRateLimiter authRateLimiter
@@ -31,6 +33,7 @@ public class AuthController {
 
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
+    // Method: handles register
     public UserResponse register(
             @Valid @RequestBody RegisterRequest request
     ) {
@@ -39,6 +42,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
+    // Method: handles login
     public AuthResponse login(
             @Valid @RequestBody LoginRequest request
     ) {

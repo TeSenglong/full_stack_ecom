@@ -24,6 +24,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
+// Test class: checks admin user management integration behavior
 class AdminUserManagementIntegrationTests {
 
     @Autowired
@@ -39,11 +40,13 @@ class AdminUserManagementIntegrationTests {
     private JwtService jwtService;
 
     @BeforeEach
+    // Test helper method: clean users
     void cleanUsers() {
         userRepository.deleteAll();
     }
 
     @Test
+    // Test method: checks that administrator can search and filter users
     void administratorCanSearchAndFilterUsers() throws Exception {
         AppUser admin = createUser("admin@example.com", "Store Admin", UserRole.ADMIN);
         createUser("customer@example.com", "Customer One", UserRole.USER);
@@ -62,6 +65,7 @@ class AdminUserManagementIntegrationTests {
     }
 
     @Test
+    // Test method: checks that administrator can change role and disable auser
     void administratorCanChangeRoleAndDisableAUser() throws Exception {
         AppUser admin = createUser("admin@example.com", "Store Admin", UserRole.ADMIN);
         AppUser customer = createUser("customer@example.com", "Customer One", UserRole.USER);
@@ -91,6 +95,7 @@ class AdminUserManagementIntegrationTests {
     }
 
     @Test
+    // Test method: checks that administrator cannot demote or disable themselves
     void administratorCannotDemoteOrDisableThemselves() throws Exception {
         AppUser admin = createUser("admin@example.com", "Store Admin", UserRole.ADMIN);
         String token = bearer(admin);
@@ -113,6 +118,7 @@ class AdminUserManagementIntegrationTests {
     }
 
     @Test
+    // Test method: checks that regular user cannot access admin user management
     void regularUserCannotAccessAdminUserManagement() throws Exception {
         AppUser customer = createUser("customer@example.com", "Customer One", UserRole.USER);
 
@@ -121,6 +127,7 @@ class AdminUserManagementIntegrationTests {
                 .andExpect(status().isForbidden());
     }
 
+    // Test helper method: create user
     private AppUser createUser(String email, String displayName, UserRole role) {
         AppUser user = new AppUser(
                 email,
@@ -131,6 +138,7 @@ class AdminUserManagementIntegrationTests {
         return userRepository.saveAndFlush(user);
     }
 
+    // Test helper method: bearer
     private String bearer(AppUser user) {
         return "Bearer " + jwtService.issueAccessToken(user).value();
     }

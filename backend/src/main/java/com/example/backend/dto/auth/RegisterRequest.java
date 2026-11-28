@@ -4,6 +4,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+// Record: groups the register request data
 public record RegisterRequest(
         @NotBlank
         @Email

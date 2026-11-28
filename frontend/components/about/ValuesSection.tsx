@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useLanguage } from "@/app/provider/languageProvider";
 
+// Array: stores the value icons
 const VALUE_ICONS = ["school", "code", "dns", "rocket_launch"];
 
+// Function component: renders the values section
 export default function ValuesSection() {
   const { messages } = useLanguage();
   const text = messages.about.journey;

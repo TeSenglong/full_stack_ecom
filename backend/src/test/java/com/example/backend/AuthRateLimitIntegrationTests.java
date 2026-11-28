@@ -26,12 +26,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 })
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
+// Test class: checks auth rate limit integration behavior
 class AuthRateLimitIntegrationTests {
 
     @Autowired
     private MockMvc mockMvc;
 
     @Test
+    // Test method: checks that login returns too many requests after configured limit
     void loginReturnsTooManyRequestsAfterConfiguredLimit() throws Exception {
         String request = loginJson("limited-login@example.com");
 
@@ -57,6 +59,7 @@ class AuthRateLimitIntegrationTests {
     }
 
     @Test
+    // Test method: checks that registration returns too many requests after configured limit
     void registrationReturnsTooManyRequestsAfterConfiguredLimit() throws Exception {
         String request = registerJson("limited-registration@example.com");
 
@@ -84,6 +87,7 @@ class AuthRateLimitIntegrationTests {
                 ));
     }
 
+    // Test helper method: login json
     private String loginJson(String email) {
         return """
                 {
@@ -93,6 +97,7 @@ class AuthRateLimitIntegrationTests {
                 """.formatted(email);
     }
 
+    // Test helper method: register json
     private String registerJson(String email) {
         return """
                 {

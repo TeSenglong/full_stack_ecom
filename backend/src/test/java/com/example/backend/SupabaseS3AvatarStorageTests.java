@@ -17,6 +17,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+// Test class: checks supabase s3 avatar storage behavior
 class SupabaseS3AvatarStorageTests {
 
     private final S3Client s3Client = mock(S3Client.class);
@@ -35,6 +36,7 @@ class SupabaseS3AvatarStorageTests {
     );
 
     @Test
+    // Test method: checks that valid png is uploaded and returns public url
     void validPngIsUploadedAndReturnsPublicUrl() {
         when(s3Client.putObject(
                 any(PutObjectRequest.class),
@@ -64,6 +66,7 @@ class SupabaseS3AvatarStorageTests {
     }
 
     @Test
+    // Test method: checks that unsupported content type is rejected before upload
     void unsupportedContentTypeIsRejectedBeforeUpload() {
         assertThatThrownBy(() -> storage.upload(
                 42L,
@@ -74,6 +77,7 @@ class SupabaseS3AvatarStorageTests {
     }
 
     @Test
+    // Test method: checks that spoofed image content is rejected before upload
     void spoofedImageContentIsRejectedBeforeUpload() {
         assertThatThrownBy(() -> storage.upload(
                 42L,

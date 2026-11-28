@@ -14,11 +14,13 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
+// Class: manages app jwt authentication converter behavior
 public class AppJwtAuthenticationConverter
         implements Converter<Jwt, AbstractAuthenticationToken> {
 
     private final AppUserRepository userRepository;
 
+    // Constructor: creates app jwt authentication converter and initializes its data
     public AppJwtAuthenticationConverter(
             AppUserRepository userRepository
     ) {
@@ -26,6 +28,7 @@ public class AppJwtAuthenticationConverter
     }
 
     @Override
+    // Method: converts authentication data
     public AbstractAuthenticationToken convert(Jwt jwt) {
         Long userId;
 

@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 
+// Record: groups the order response data
 public record OrderResponse(
         Long id,
         String orderNumber,
@@ -21,6 +22,7 @@ public record OrderResponse(
         List<OrderItemResponse> items,
         Instant createdAt
 ) {
+    // Method: converts source data into this response
     public static OrderResponse from(Order order) {
         List<OrderItemResponse> itemResponses = order.getItems().stream()
                 .map(OrderItemResponse::from)

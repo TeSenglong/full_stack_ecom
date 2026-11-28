@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import java.util.List;
 import java.util.function.Function;
 
+// Record: groups the page response data
 public record PageResponse<T>(
         int page,
         List<T> content,
@@ -15,6 +16,7 @@ public record PageResponse<T>(
         boolean last
 ) {
 
+    // Method: converts source data into this response
     public static <S, T> PageResponse<T> from(
             Page<S> source,
             Function<S, T> mapper

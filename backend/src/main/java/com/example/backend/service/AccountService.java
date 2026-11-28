@@ -16,6 +16,7 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 import org.springframework.web.multipart.MultipartFile;
 
 @Service
+// Service class: manages account operations
 public class AccountService {
 
     private static final Logger log = LoggerFactory.getLogger(AccountService.class);
@@ -24,6 +25,7 @@ public class AccountService {
     private final AvatarStorage avatarStorage;
     private final PasswordEncoder passwordEncoder;
 
+    // Constructor: creates account service and initializes its data
     public AccountService(
             AppUserRepository userRepository,
             AvatarStorage avatarStorage,
@@ -35,11 +37,13 @@ public class AccountService {
     }
 
     @Transactional(readOnly = true)
+    // Method: gets the customer profile
     public UserResponse getProfile(Long userId) {
         return UserResponse.from(findUser(userId));
     }
 
     @Transactional
+    // Method: uploads the customer avatar
     public UserResponse uploadAvatar(Long userId, MultipartFile file) {
         AppUser user = findUser(userId);
         String previousObjectKey = user.getAvatarObjectKey();
@@ -53,6 +57,7 @@ public class AccountService {
     }
 
     @Transactional
+    // Method: removes the customer avatar
     public UserResponse deleteAvatar(Long userId) {
         AppUser user = findUser(userId);
         String previousObjectKey = user.getAvatarObjectKey();
@@ -73,6 +78,7 @@ public class AccountService {
     }
 
     @Transactional
+    // Method: deactivates the customer account
     public void deactivateAccount(Long userId, String password) {
         AppUser user = userRepository.findLockedById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException(
@@ -93,14 +99,17 @@ public class AccountService {
         userRepository.save(user);
     }
 
+    // Query method: finds user
     private AppUser findUser(Long userId) {
         return userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + userId));
     }
 
+    // Method: handles register replacement cleanup
     private void registerReplacementCleanup(String previousObjectKey, String newObjectKey) {
         TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
             @Override
+            // Method: handles after completion
             public void afterCompletion(int status) {
                 if (status == STATUS_COMMITTED) {
                     if (previousObjectKey != null && !previousObjectKey.equals(newObjectKey)) {
@@ -113,15 +122,18 @@ public class AccountService {
         });
     }
 
+    // Method: handles register after commit deletion
     private void registerAfterCommitDeletion(String objectKey) {
         TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
             @Override
+            // Method: handles after commit
             public void afterCommit() {
                 safeDelete(objectKey);
             }
         });
     }
 
+    // Method: handles safe delete
     private void safeDelete(String objectKey) {
         try {
             avatarStorage.delete(objectKey);

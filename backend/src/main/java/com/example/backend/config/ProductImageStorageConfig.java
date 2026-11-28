@@ -13,16 +13,19 @@ import software.amazon.awssdk.services.s3.S3Client;
 
 @Configuration
 @EnableConfigurationProperties(ProductImageStorageProperties.class)
+// Configuration class: sets up product image storage
 public class ProductImageStorageConfig {
 
     @Bean(name = "productImageS3Client", destroyMethod = "close")
     @ConditionalOnProperty(prefix = "app.storage.product-image", name = "enabled", havingValue = "true")
+    // Method: handles product image s3 client
     S3Client productImageS3Client(ProductImageStorageProperties properties) {
         return S3ClientFactory.create(properties, "product image", "SUPABASE_PRODUCT_IMAGE_BUCKET");
     }
 
     @Bean
     @ConditionalOnProperty(prefix = "app.storage.product-image", name = "enabled", havingValue = "true")
+    // Method: handles supabase product image storage
     ProductImageStorage supabaseProductImageStorage(
             @Qualifier("productImageS3Client") S3Client productImageS3Client,
             ProductImageStorageProperties properties
@@ -32,6 +35,7 @@ public class ProductImageStorageConfig {
 
     @Bean
     @ConditionalOnMissingBean(ProductImageStorage.class)
+    // Method: handles unavailable product image storage
     ProductImageStorage unavailableProductImageStorage() {
         return new UnavailableProductImageStorage();
     }
