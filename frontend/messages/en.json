@@ -28,6 +28,7 @@
       "description": "This website using render free service ( 15 min sleep time and take time to wake up the server  ) so it will be slow when idle . so please be patient . the backend is spring boot + postgresql and the frontend is nextjs .",
       "shopProducts": "Shop all products",
       "browseCategories": "Browse categories",
+      "aboutPage": "About page",
       "imageAlt": "MOHAORI fashion collection",
       "featuredCollection": "Featured collection",
       "exploreLatest": "Explore our latest products"

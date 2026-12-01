@@ -216,18 +216,18 @@ export default function HomePage({
 
               <HeroReveal className="mt-8 flex flex-col gap-3 sm:flex-row lg:mt-auto lg:pt-10">
                 <Link
-                  href="/products"
+                  href="/categories"
                   className="rounded-md bg-secondary px-8 py-3.5 text-center text-sm font-semibold uppercase tracking-[0.07em] text-on-secondary shadow-sm transition-opacity hover:opacity-90"
                 >
-                  {hero.shopProducts}
+                  {hero.browseCategories}
                 </Link>
                 <Link
-                  href="/categories"
+                  href="/about"
                   className="flex items-center justify-center gap-2 rounded-md border border-primary/15 bg-surface-low px-8 py-3.5 text-center text-sm font-semibold uppercase tracking-[0.07em] text-primary transition-colors hover:bg-surface-high"
                 >
-                  {hero.browseCategories}
+                  {hero.aboutPage}
                   <span className="material-symbols-outlined text-lg">
-                    arrow_downward
+                    arrow_forward
                   </span>
                 </Link>
               </HeroReveal>
