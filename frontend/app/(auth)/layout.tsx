@@ -40,6 +40,54 @@ export default function AuthLayout({
           </Link>
 
           {children}
+
+          {/* Demo accounts for mobile/tablet: the side panel is hidden below lg */}
+          <div className="mt-10 lg:hidden">
+            <div className="flex items-center gap-2">
+              <span className="h-px w-8 bg-primary/30" />
+              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">
+                Demo accounts
+              </span>
+            </div>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Sign in with one of the demo accounts below to try the store.
+            </p>
+
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {DEMO_ACCOUNTS.map((account) => (
+                <div
+                  key={account.email}
+                  className="rounded-xl border border-primary/15 bg-primary/5 p-4"
+                >
+                  <p className="font-serif text-base font-semibold text-primary">
+                    {account.role}
+                  </p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    {account.note}
+                  </p>
+
+                  <dl className="mt-3 space-y-2 text-sm">
+                    <div>
+                      <dt className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                        Email
+                      </dt>
+                      <dd className="mt-0.5 select-all break-all font-mono">
+                        {account.email}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                        Password
+                      </dt>
+                      <dd className="mt-0.5 select-all break-all font-mono">
+                        {account.password}
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
