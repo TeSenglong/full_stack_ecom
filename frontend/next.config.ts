@@ -1,13 +1,26 @@
 import type { NextConfig } from "next";
 
 const isDevelopment = process.env.NODE_ENV === "development";
+
+// The browser sends a wake-up request to the backend when it is asleep.
+function getBackendOrigin(): string {
+  const value = process.env.NEXT_PUBLIC_BACKEND_URL?.trim();
+  if (!value) return "";
+  try {
+    return new URL(value).origin;
+  } catch {
+    return "";
+  }
+}
+
+const backendOrigin = getBackendOrigin();
 const contentSecurityPolicy = `
   default-src 'self';
   script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""};
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   img-src 'self' data: blob: https://*.supabase.co https://placehold.co;
   font-src 'self' data: https://fonts.gstatic.com;
-  connect-src 'self';
+  connect-src 'self'${backendOrigin ? ` ${backendOrigin}` : ""};
   media-src 'self';
   object-src 'none';
   base-uri 'self';

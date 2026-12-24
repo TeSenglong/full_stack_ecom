@@ -1,6 +1,7 @@
 "use client";
 
 import AosReveal from "@/components/AosReveal";
+import BackendWakeUp from "@/components/BackendWakeUp";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -98,16 +99,11 @@ export default function ProductShowcase({
           </div>
         </div>
       ) : !productPage ? (
-        <div className="py-20 text-center" role="alert">
-          <p className="text-lg font-medium text-primary">{text.loadError}</p>
-          <button
-            type="button"
-            onClick={() => startTransition(() => router.refresh())}
-            className="mt-4 cursor-pointer rounded bg-secondary px-6 py-2 text-[13px] font-medium uppercase text-on-secondary"
-          >
-            {text.retry}
-          </button>
-        </div>
+        <BackendWakeUp
+          loadingText={text.loading}
+          errorText={text.loadError}
+          retryText={text.retry}
+        />
       ) : products.length === 0 ? (
         <div className="py-20 text-center">
           <p className="text-lg font-medium text-primary">{text.empty}</p>
