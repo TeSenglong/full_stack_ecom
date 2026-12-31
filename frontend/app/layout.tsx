@@ -34,13 +34,13 @@ const headingFont = Newsreader({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://frontend-eta-woad-54.vercel.app"),
+  metadataBase: new URL("https://mohaori-store.vercel.app"),
   title: "MOHAORI — Fashion and Everyday Essentials",
   description:
     "Discover clothing, footwear, accessories, and everyday essentials at MOHAORI.",
 
   openGraph: {
-    url: "https://frontend-eta-woad-54.vercel.app/",
+    url: "https://mohaori-store.vercel.app/",
     type: "website",
     siteName: "MOHAORI",
     title: "MOHAORI — Fashion and Everyday Essentials",
